@@ -212,6 +212,15 @@
       stroke-linejoin: round;
     }
 
+    @keyframes iconMorphIn {
+      from { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+      to { opacity: 1; transform: rotate(0deg) scale(1); }
+    }
+
+    .theme-toggle-btn.morph svg {
+      animation: iconMorphIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -222,7 +231,11 @@
       padding: 9px 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.95);
     }
 
     .btn:disabled {
@@ -314,6 +327,7 @@
 
     /* Tabs */
     .tabs {
+      position: relative;
       display: flex;
       gap: 6px;
       background: var(--surface);
@@ -324,7 +338,28 @@
       overflow-x: auto;
     }
 
+    .tab-slider {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 0;
+      width: 0;
+      border-radius: 9px;
+      background: var(--primary);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      will-change: transform, width;
+      transition: transform 0.34s cubic-bezier(0.32, 1.15, 0.42, 1), width 0.34s cubic-bezier(0.32, 1.15, 0.42, 1), opacity 0.16s ease;
+    }
+
+    .tab-slider.no-anim {
+      transition: none !important;
+    }
+
     .tab-btn {
+      position: relative;
+      z-index: 1;
       flex: 1;
       min-width: 110px;
       background: transparent;
@@ -334,9 +369,13 @@
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: color 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
       white-space: nowrap;
       text-transform: uppercase;
+    }
+
+    .tab-btn:active {
+      transform: scale(0.96);
     }
 
     .tab-icon {
@@ -344,7 +383,7 @@
     }
 
     .tab-btn.active {
-      background: var(--primary);
+      background: transparent;
       color: var(--primary-fg);
     }
 
@@ -367,8 +406,25 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    @keyframes slideFromRight {
+      from { opacity: 0; transform: translateX(22px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideFromLeft {
+      from { opacity: 0; transform: translateX(-22px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes expandReveal {
+      from { opacity: 0; transform: translateY(-6px) scaleY(0.95); }
+      to { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+
     .view { display: none; }
-    .view.active { display: block; animation: viewFadeIn 0.18s ease; }
+    .view.active { display: block; animation: viewFadeIn 0.2s ease; }
+    .view.active.slide-from-right { animation: slideFromRight 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+    .view.active.slide-from-left { animation: slideFromLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
 
     /* KPI Grid */
     .kpi-grid {
@@ -685,7 +741,11 @@
       display: none;
     }
 
-    .loan-box.visible { display: block; }
+    .loan-box.visible {
+      display: block;
+      transform-origin: top center;
+      animation: expandReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
     .loan-note {
       font-size: 0.76rem;
@@ -833,7 +893,11 @@
       display: none;
     }
 
-    .tithe-box.visible { display: block; }
+    .tithe-box.visible {
+      display: block;
+      transform-origin: top center;
+      animation: expandReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
     .tithe-toggle {
       display: flex;
@@ -1183,6 +1247,8 @@
       margin-top: 2px;
       padding-top: 8px;
       border-top: 1px solid var(--border);
+      transform-origin: top center;
+      animation: expandReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .inline-card-label {
       font-size: 0.74rem;
@@ -1201,6 +1267,7 @@
       align-items: center;
       gap: 4px;
       vertical-align: middle;
+      animation: expandReveal 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .btn-inline-yes,
     .btn-inline-no {
@@ -1792,9 +1859,16 @@
         line-height: 1.1;
         letter-spacing: 0;
       }
-      .tab-btn.active {
+      .tab-slider {
+        top: 6px;
+        bottom: 6px;
+        border-radius: 20px;
         background: var(--glass-pill-active);
         box-shadow: var(--glass-pill-inset);
+      }
+      .tab-btn.active {
+        background: transparent;
+        box-shadow: none;
         color: var(--primary);
       }
       .tab-btn.active .tab-icon {
@@ -1985,6 +2059,7 @@
 
     <!-- Navigation Tabs -->
     <nav class="tabs" role="tablist">
+      <span id="tabSlider" class="tab-slider" aria-hidden="true"></span>
       <button class="tab-btn active" data-tab="resumen">
         <span class="tab-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
@@ -2478,6 +2553,11 @@
       if (btn) {
         btn.innerHTML = dark ? ICON_SUN : ICON_MOON;
         btn.title = dark ? 'Modo claro' : 'Modo nocturno';
+        if (rerender) {
+          btn.classList.remove('morph');
+          void btn.offsetWidth;
+          btn.classList.add('morph');
+        }
       }
       syncChartTheme();
       if (rerender && state.data) {
@@ -2659,6 +2739,54 @@
       if (n > 0) return '+$ ' + n.toLocaleString('es-CO');
       if (n < 0) return '−$ ' + Math.abs(n).toLocaleString('es-CO');
       return '$ 0';
+    }
+
+    function animateNumber(el, targetVal, formatter) {
+      if (!el) return;
+      const to = Math.round(Number(targetVal) || 0);
+      const fmt = formatter || formatCOP;
+      if (el._rafId) {
+        cancelAnimationFrame(el._rafId);
+        el._rafId = null;
+      }
+      const hasPrev = el.dataset.numVal !== undefined;
+      const from = hasPrev ? Number(el.dataset.numVal) : 0;
+      el.dataset.numVal = String(to);
+      if (hasPrev && from === to) {
+        el.textContent = fmt(to);
+        return;
+      }
+      const duration = 420;
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const cur = Math.round(from + (to - from) * eased);
+        el.textContent = fmt(cur);
+        if (t < 1) {
+          el._rafId = requestAnimationFrame(step);
+        } else {
+          el.textContent = fmt(to);
+          el._rafId = null;
+        }
+      };
+      el._rafId = requestAnimationFrame(step);
+    }
+
+    const TAB_ORDER = ['resumen', 'movimientos', 'ahorro', 'fijos'];
+
+    function updateTabSlider(instant) {
+      const slider = document.getElementById('tabSlider');
+      const activeBtn = document.querySelector('.tabs .tab-btn.active');
+      if (!slider || !activeBtn) return;
+      if (instant) slider.classList.add('no-anim');
+      slider.style.width = activeBtn.offsetWidth + 'px';
+      slider.style.transform = 'translateX(' + activeBtn.offsetLeft + 'px)';
+      slider.style.opacity = '1';
+      if (instant) {
+        void slider.offsetWidth;
+        slider.classList.remove('no-anim');
+      }
     }
 
     function formatUSD(val) {
@@ -3018,13 +3146,13 @@
       const all = d.allTimeSummary;
 
       const availEl = document.getElementById('kpiAvailable');
-      availEl.textContent = formatCOP(all.availableBalance);
+      animateNumber(availEl, all.availableBalance, formatCOP);
       availEl.classList.toggle('val-negative', all.availableBalance < 0);
 
-      document.getElementById('kpiIncome').textContent = formatCOP(p.income);
-      document.getElementById('kpiExpense').textContent = formatCOP(p.expense);
-      document.getElementById('kpiTithe').textContent = formatCOP(p.tithe);
-      document.getElementById('kpiSavings').textContent = formatCOP(p.savingsNet);
+      animateNumber(document.getElementById('kpiIncome'), p.income, formatCOP);
+      animateNumber(document.getElementById('kpiExpense'), p.expense, formatCOP);
+      animateNumber(document.getElementById('kpiTithe'), p.tithe, formatCOP);
+      animateNumber(document.getElementById('kpiSavings'), p.savingsNet, formatCOP);
 
       // Breakdown de Gastos + Donut
       renderBreakdownList('expenseBreakdownList', d.expensesByCategory, CHART_COLORS, 'Sin gastos en este periodo.', 'Gasto');
@@ -3417,17 +3545,17 @@
       const trm = d.trm || 0;
       const totalYield = all.totalYield || 0;
 
-      document.getElementById('savTotalKpi').textContent = formatCOP(all.totalSavings);
+      animateNumber(document.getElementById('savTotalKpi'), all.totalSavings, formatCOP);
 
       const yieldEl = document.getElementById('savYieldKpi');
-      yieldEl.textContent = formatSignedCOP(totalYield);
+      animateNumber(yieldEl, totalYield, formatSignedCOP);
       yieldEl.className = 'kpi-value ' + (totalYield > 0 ? 'val-income' : (totalYield < 0 ? 'val-expense' : ''));
 
       const availEl = document.getElementById('savAvailableKpi');
-      availEl.textContent = formatCOP(all.availableBalance);
+      animateNumber(availEl, all.availableBalance, formatCOP);
       availEl.classList.toggle('val-negative', all.availableBalance < 0);
 
-      document.getElementById('savNetWorthKpi').textContent = formatCOP(all.netWorth);
+      animateNumber(document.getElementById('savNetWorthKpi'), all.netWorth, formatCOP);
       const totalLoans = all.totalLoans || 0;
 
       document.getElementById('savDistSub').textContent = trm > 0 ? 'TRM: ' + formatCOP(trm) : '';
@@ -3645,10 +3773,10 @@
       const pendingSum = pendingList.reduce((acc, f) => acc + f.amount, 0);
       const monthLabel = formatMonthLong(d.fixedMonthKey);
 
-      document.getElementById('fixedTotalKpi').textContent = formatCOP(totalActive);
-      document.getElementById('fixedPaidKpi').textContent = formatCOP(paidSum);
+      animateNumber(document.getElementById('fixedTotalKpi'), totalActive, formatCOP);
+      animateNumber(document.getElementById('fixedPaidKpi'), paidSum, formatCOP);
       document.getElementById('fixedPaidSub').textContent = paidList.length + ' de ' + activeList.length + ' pagados';
-      document.getElementById('fixedPendingKpi').textContent = formatCOP(pendingSum);
+      animateNumber(document.getElementById('fixedPendingKpi'), pendingSum, formatCOP);
       document.getElementById('fixedPendingSub').textContent = monthLabel;
       document.getElementById('fixedMonthSubtitle').textContent = monthLabel;
 
@@ -3869,13 +3997,30 @@
         renderTrendBarChart();
       });
 
-      // Tabs
+      // Tabs (indicador deslizante + dirección izquierda/derecha interrumpible)
+      updateTabSlider(true);
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           setFabMenuOpen(false);
-          state.activeTab = btn.dataset.tab;
+          const nextTab = btn.dataset.tab;
+          if (nextTab === state.activeTab) return;
+          const oldIdx = TAB_ORDER.indexOf(state.activeTab);
+          const newIdx = TAB_ORDER.indexOf(nextTab);
+          const slideCls = newIdx > oldIdx ? 'slide-from-right' : 'slide-from-left';
+          state.activeTab = nextTab;
+
           document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-          document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + state.activeTab));
+          updateTabSlider(false);
+
+          document.querySelectorAll('.view').forEach((v) => {
+            const isTarget = v.id === 'view-' + state.activeTab;
+            v.classList.remove('slide-from-right', 'slide-from-left');
+            v.classList.toggle('active', isTarget);
+            if (isTarget) {
+              void v.offsetWidth;
+              v.classList.add(slideCls);
+            }
+          });
           if (window.innerWidth <= 640) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
@@ -3923,6 +4068,7 @@
           lastWasMobile = nowMobile;
           renderHeaderAndMonthSelect();
         }
+        updateTabSlider(true);
       });
 
       // Toggle Gasto / Ingreso / Préstamo
