@@ -15,7 +15,7 @@
   <title>Finanzas Personales</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script>
     (function () {
@@ -63,6 +63,9 @@
       --nav-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(248, 250, 252, 0.56));
       --nav-border: rgba(255, 255, 255, 0.72);
       --nav-shadow: 0 12px 32px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06), inset 0 1.5px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+      --glass-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.64));
+      --glass-card-border: rgba(255, 255, 255, 0.85);
+      --glass-card-shadow: 0 6px 22px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95);
       --glass-pill-active: rgba(15, 23, 42, 0.08);
       --glass-pill-inset: inset 0 1px 0 rgba(255, 255, 255, 0.65);
       --fab-ring: rgba(255, 255, 255, 0.55);
@@ -108,6 +111,9 @@
       --nav-bg: linear-gradient(180deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.56));
       --nav-border: rgba(255, 255, 255, 0.16);
       --nav-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.25), inset 0 1.5px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+      --glass-card-bg: linear-gradient(180deg, rgba(30, 41, 59, 0.62), rgba(17, 24, 39, 0.54));
+      --glass-card-border: rgba(255, 255, 255, 0.12);
+      --glass-card-shadow: 0 10px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       --glass-pill-active: rgba(255, 255, 255, 0.14);
       --glass-pill-inset: inset 0 1px 0 rgba(255, 255, 255, 0.24);
       --fab-ring: rgba(255, 255, 255, 0.22);
@@ -121,7 +127,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
@@ -140,9 +146,9 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .brand h1 {
@@ -247,23 +253,18 @@
       right: 0;
       min-width: 184px;
       padding: 6px;
-      border-radius: 18px;
+      border-radius: 20px;
       border: 1px solid var(--nav-border);
-      background: var(--surface);
-      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.08);
+      background: var(--nav-bg);
+      backdrop-filter: blur(26px) saturate(195%);
+      -webkit-backdrop-filter: blur(26px) saturate(195%);
+      box-shadow: var(--nav-shadow);
       z-index: 105;
       opacity: 0;
       transform: translateY(-6px) scale(0.95);
       transform-origin: top right;
       pointer-events: none;
       transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    html[data-theme="dark"] .more-menu-popover {
-      background: rgba(17, 24, 39, 0.94);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
     }
 
     .more-menu-popover.open {
@@ -335,17 +336,17 @@
     }
 
     .hero-balance-label {
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 0.96rem;
+      font-weight: 100;
       color: var(--text-muted);
       margin-bottom: 4px;
     }
 
     .hero-balance-amount {
-      font-size: clamp(2.15rem, 8.8vw, 3rem);
+      font-size: clamp(2.85rem, 12vw, 3.7rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.06;
+      line-height: 1.04;
       color: var(--text);
       font-variant-numeric: tabular-nums;
     }
@@ -355,24 +356,26 @@
     }
 
     .eye-toggle-btn {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border: 1px solid var(--nav-border);
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px) saturate(185%);
+      -webkit-backdrop-filter: blur(20px) saturate(185%);
       color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: var(--shadow);
+      box-shadow: var(--nav-shadow);
       transition: background 0.15s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
       -webkit-tap-highlight-color: transparent;
     }
 
     .eye-toggle-btn:hover {
-      background: var(--surface-soft);
+      background: var(--glass-pill-active);
     }
 
     .eye-toggle-btn:active {
@@ -390,7 +393,7 @@
     }
 
     .hero-month-row {
-      margin-top: 12px;
+      margin-top: 14px;
       display: flex;
       align-items: center;
     }
@@ -399,10 +402,12 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--nav-bg);
+      border: 1px solid var(--nav-border);
+      backdrop-filter: blur(20px) saturate(185%);
+      -webkit-backdrop-filter: blur(20px) saturate(185%);
       border-radius: 999px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--nav-shadow);
       padding-right: 12px;
     }
 
@@ -412,8 +417,8 @@
       background: transparent;
       border: none;
       padding: 7px 26px 7px 14px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 800;
       color: var(--text);
       cursor: pointer;
       outline: none;
@@ -448,17 +453,19 @@
     }
 
     .config-back-btn {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border: 1px solid var(--nav-border);
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px) saturate(185%);
+      -webkit-backdrop-filter: blur(20px) saturate(185%);
       color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: var(--shadow);
+      box-shadow: var(--nav-shadow);
       margin-bottom: 14px;
       transition: background 0.15s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
       -webkit-tap-highlight-color: transparent;
@@ -490,10 +497,12 @@
     }
 
     .settings-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
+      background: var(--glass-card-bg);
+      border: 1px solid var(--glass-card-border);
+      backdrop-filter: blur(20px) saturate(175%);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
+      border-radius: 22px;
+      box-shadow: var(--glass-card-shadow);
       overflow: hidden;
     }
 
@@ -611,12 +620,14 @@
     }
 
     .coming-soon-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      background: var(--glass-card-bg);
+      border: 1px solid var(--glass-card-border);
+      backdrop-filter: blur(20px) saturate(175%);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
+      border-radius: 22px;
       padding: 46px 20px;
       text-align: center;
-      box-shadow: var(--shadow);
+      box-shadow: var(--glass-card-shadow);
     }
 
     .coming-soon-icon {
@@ -887,11 +898,13 @@
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: var(--glass-card-bg);
+      border: 1px solid var(--glass-card-border);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border-radius: 18px;
       padding: 16px 18px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--glass-card-shadow);
     }
 
     .kpi-label {
@@ -921,10 +934,15 @@
 
     .val-income { color: var(--income); }
     .val-expense { color: var(--expense); }
+    .val-mov-expense { color: var(--text); }
     .val-tithe { color: var(--warning); }
     .val-savings { color: var(--savings); }
     .val-loan { color: var(--loan); }
     .val-negative { color: var(--expense); }
+
+    .mov-mobile-date {
+      display: none;
+    }
 
     /* Main Grids */
     .grid-2 {
@@ -1982,12 +2000,14 @@
       align-items: center;
       gap: 11px;
       padding: 12px 18px;
-      border-radius: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      border-radius: 999px;
+      background: var(--nav-bg);
+      border: 1px solid var(--nav-border);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      box-shadow: var(--nav-shadow);
       font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text);
     }
 
@@ -2035,11 +2055,13 @@
     .pin-card {
       width: 100%;
       max-width: 320px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
+      background: var(--glass-card-bg);
+      border: 1px solid var(--glass-card-border);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-radius: 24px;
       padding: 26px 22px 22px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--glass-card-shadow);
       text-align: center;
     }
 
@@ -2104,19 +2126,14 @@
       .currency-select {
         font-size: 16px !important;
       }
-      .container { padding: 12px 12px calc(106px + env(safe-area-inset-bottom)); }
+      .container { padding: 12px 12px calc(86px + env(safe-area-inset-bottom)); }
 
       .topbar {
         flex-wrap: nowrap;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-end;
         gap: 10px;
-        margin-bottom: 12px;
-      }
-      .brand h1 {
-        font-size: 1.2rem;
-        font-weight: 800;
-        line-height: 1.15;
+        margin-bottom: 8px;
       }
       .topbar-controls {
         width: auto;
@@ -2126,7 +2143,7 @@
         flex: 0 0 auto;
         width: auto;
         padding: 7px 10px;
-        font-weight: 700;
+        font-weight: 800;
       }
       body.on-resumen #monthSelect {
         display: none;
@@ -2136,13 +2153,13 @@
         display: none;
       }
 
-      /* Dock inferior estilo Lucia: cápsula Liquid Glass (4 íconos) a la izquierda + botón circular + a la derecha */
+      /* Dock inferior estilo Lucia: más abajo, cápsula Liquid Glass (4 íconos) a la izquierda + botón circular + a la derecha */
       .bottom-dock {
         position: fixed;
         top: auto;
         left: 14px;
         right: 14px;
-        bottom: calc(14px + env(safe-area-inset-bottom));
+        bottom: calc(5px + env(safe-area-inset-bottom));
         z-index: 90;
         display: flex;
         align-items: center;
@@ -2158,7 +2175,7 @@
         backdrop-filter: blur(24px) saturate(190%);
         -webkit-backdrop-filter: blur(24px) saturate(190%);
         box-shadow: var(--nav-shadow);
-        padding: 6px;
+        padding: 5px;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         align-items: center;
@@ -2172,8 +2189,8 @@
         flex-shrink: 0;
       }
       .fab-add-btn {
-        width: 58px;
-        height: 58px;
+        width: 52px;
+        height: 52px;
         margin-top: 0;
         padding: 0;
         border-radius: 9999px;
@@ -2199,8 +2216,8 @@
       }
       .fab-add-btn svg {
         display: block;
-        width: 25px;
-        height: 25px;
+        width: 23px;
+        height: 23px;
         stroke: currentColor;
         fill: none;
         background: transparent;
@@ -2223,7 +2240,7 @@
         top: auto;
         left: auto;
         right: 14px;
-        bottom: calc(84px + env(safe-area-inset-bottom));
+        bottom: calc(68px + env(safe-area-inset-bottom));
         transform: none;
         align-items: flex-end;
       }
@@ -2245,7 +2262,7 @@
       .mov-sheet {
         max-width: 100%;
         max-height: 92vh;
-        border-radius: 22px 22px 0 0;
+        border-radius: 24px 24px 0 0;
         padding: 10px 16px calc(22px + env(safe-area-inset-bottom));
         transform: translateY(100%);
       }
@@ -2265,7 +2282,7 @@
         align-items: center;
         justify-content: center;
         min-width: 0;
-        height: 46px;
+        height: 42px;
         padding: 0;
         border-radius: 999px;
         background: transparent;
@@ -2296,8 +2313,8 @@
         display: none;
       }
       .tab-slider {
-        top: 6px;
-        bottom: 6px;
+        top: 5px;
+        bottom: 5px;
         border-radius: 999px;
         background: var(--glass-pill-active);
         box-shadow: var(--glass-pill-inset);
@@ -2399,51 +2416,58 @@
         text-align: center;
         padding: 28px 12px;
       }
+      #view-movimientos .mov-col-date,
       #view-movimientos .mov-col-cat,
       #view-movimientos .mov-col-tithe,
       #view-movimientos .mov-col-del {
         display: none !important;
       }
-      #view-movimientos .mov-col-date {
-        order: 1;
-        flex: 0 0 44px;
-        font-size: 0.85rem;
-        font-weight: 700;
-        color: var(--text-muted);
-        white-space: nowrap;
-        text-align: left;
-      }
-      #view-movimientos .date-full { display: none; }
-      #view-movimientos .date-short { display: inline; }
       #view-movimientos .mov-logo-cell {
-        order: 2;
-        flex: 0 0 44px;
-        width: 44px;
+        order: 1;
+        flex: 0 0 52px;
+        width: 52px;
         padding: 0 !important;
       }
       #view-movimientos .mov-logo,
       #view-movimientos .mov-logo-empty {
-        width: 44px;
-        height: 44px;
-        border-radius: 11px;
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
       }
       #view-movimientos .mov-col-desc {
-        order: 3;
+        order: 2;
         flex: 1 1 0;
         min-width: 0;
-        font-size: 0.94rem;
-        font-weight: 700;
-        line-height: 1.3;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        padding-bottom: 2px;
+        font-size: 0.84rem;
+        font-weight: 100;
+        line-height: 1.25;
         overflow-wrap: break-word;
         word-break: break-word;
       }
       #view-movimientos .desc-desktop { display: none; }
-      #view-movimientos .desc-mobile { display: inline; }
+      #view-movimientos .desc-mobile {
+        display: block;
+        font-size: 0.84rem;
+        font-weight: 100;
+        color: var(--text);
+      }
+      #view-movimientos .mov-mobile-date {
+        display: block;
+        font-size: 0.71rem;
+        font-weight: 100;
+        color: var(--text-muted);
+        line-height: 1.15;
+      }
       #view-movimientos .mov-col-amount {
-        order: 4;
+        order: 3;
         flex: 0 0 auto;
-        font-size: 0.98rem;
-        font-weight: 800;
+        font-size: 0.88rem;
+        font-weight: 100 !important;
         white-space: nowrap;
         text-align: right;
         font-variant-numeric: tabular-nums;
@@ -2483,9 +2507,6 @@
   <div id="appContainer" class="container">
     <!-- Top Header -->
     <header class="topbar">
-      <div class="brand">
-        <h1>Finanzas Personales</h1>
-      </div>
       <div class="topbar-controls">
         <button type="button" id="desktopAddBtn" class="btn btn-primary btn-sm desktop-add-btn">+ Nuevo</button>
         <select id="monthSelect" class="control-select" aria-label="Filtrar por mes"></select>
@@ -3104,7 +3125,7 @@
 
     function syncChartTheme() {
       if (typeof Chart === 'undefined') return;
-      Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif';
+      Chart.defaults.font.family = "'Outfit', -apple-system, BlinkMacSystemFont, system-ui, sans-serif";
       Chart.defaults.color = isDarkMode() ? '#cbd5e1' : '#475569';
     }
 
@@ -3654,10 +3675,20 @@
     /* ========================================================================
      * RENDERIZADO: HEADER, SELECTORES Y PILLS
      * ======================================================================== */
+    function formatMonthHero(monthKey, currentYear) {
+      if (monthKey === 'ALL') return 'Todo';
+      const parts = String(monthKey || '').split('-');
+      if (parts.length !== 2) return monthKey;
+      const m = parseInt(parts[1], 10) - 1;
+      const name = MONTH_NAMES[m] || parts[1];
+      return (currentYear && parts[0] !== currentYear) ? (name + ' ' + parts[0].slice(-2)) : name;
+    }
+
     function renderHeaderAndMonthSelect() {
       const d = state.data;
       if (!d) return;
       const isMobile = window.innerWidth <= 640;
+      const curYear = String(d.currentMonthKey || '').slice(0, 4);
       const sel = document.getElementById('monthSelect');
       const optionsHtml = d.availableMonths.map((mk) =>
         `<option value="${escapeHtml(mk)}" ${mk === d.activeMonthKey ? 'selected' : ''}>${escapeHtml(isMobile ? formatMonthShort(mk) : formatMonthLong(mk))}</option>`
@@ -3668,9 +3699,9 @@
       const heroSel = document.getElementById('heroMonthSelect');
       if (heroSel) {
         heroSel.innerHTML = d.availableMonths.map((mk) =>
-          `<option value="${escapeHtml(mk)}" ${mk === d.activeMonthKey ? 'selected' : ''}>${escapeHtml(formatMonthLong(mk))}</option>`
+          `<option value="${escapeHtml(mk)}" ${mk === d.activeMonthKey ? 'selected' : ''}>${escapeHtml(formatMonthHero(mk, curYear))}</option>`
         ).join('') +
-          `<option value="ALL" ${d.activeMonthKey === 'ALL' ? 'selected' : ''}>Todo el historial</option>`;
+          `<option value="ALL" ${d.activeMonthKey === 'ALL' ? 'selected' : ''}>Todo</option>`;
       }
       document.body.classList.toggle('on-resumen', !state.inConfig && state.activeTab === 'resumen');
     }
@@ -3991,7 +4022,7 @@
         const isReturn = m.type === 'Devolución';
         const badgeCls = isInc ? 'badge-income' : (isLoan ? 'badge-loan' : (isReturn ? 'badge-income' : 'badge-expense'));
         const badgeText = isLoan ? 'Préstamo' : (isReturn ? 'Cobro' : m.category);
-        const amountCls = (isLoan || isReturn) ? 'val-loan' : (isInc ? 'val-income' : 'val-expense');
+        const amountCls = (isLoan || isReturn) ? 'val-loan' : (isInc ? 'val-income' : 'val-mov-expense');
         const amountSign = (isInc || isReturn) ? '+' : '−';
         const logoSrc = resolveLogoSrc(m.description, m.category, m.type);
         const logoHtml = logoSrc
@@ -4007,7 +4038,7 @@
             <td class="mov-logo-cell">${logoHtml}</td>
             <td class="editable-cell mov-col-date" data-edit-id="${escapeHtml(m.id)}" data-edit-field="date"><span class="date-full">${escapeHtml(m.date)}</span><span class="date-short">${escapeHtml(formatDateShortDM(m.date))}</span></td>
             <td class="editable-cell mov-col-cat" data-edit-id="${escapeHtml(m.id)}" data-edit-field="category"><span class="badge ${badgeCls}">${escapeHtml(badgeText)}</span></td>
-            <td class="editable-cell mov-col-desc" data-edit-id="${escapeHtml(m.id)}" data-edit-field="description"><span class="desc-desktop">${escapeHtml(m.description || '—')}</span><span class="desc-mobile">${escapeHtml(m.description || badgeText)}</span></td>
+            <td class="editable-cell mov-col-desc" data-edit-id="${escapeHtml(m.id)}" data-edit-field="description"><span class="desc-desktop">${escapeHtml(m.description || '—')}</span><span class="desc-mobile">${escapeHtml(m.description || badgeText)}</span><span class="mov-mobile-date">${escapeHtml(formatDateShortDM(m.date))}</span></td>
             <td class="mov-col-tithe ${isInc ? 'editable-cell' : ''}" style="text-align:right;" ${isInc ? `data-edit-id="${escapeHtml(m.id)}" data-edit-field="tithe"` : ''}>${titheContent}</td>
             <td class="editable-cell mov-col-amount ${amountCls}" style="text-align:right; font-weight:700;" data-edit-id="${escapeHtml(m.id)}" data-edit-field="amount">
               ${amountSign}${formatCOP(m.amount)}
