@@ -161,6 +161,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      position: relative;
     }
 
     select, input, button {
@@ -179,10 +180,184 @@
       cursor: pointer;
     }
 
-    .theme-toggle-btn {
+    /* Cápsula Liquid Glass superior (Actualizar + •••) */
+    .top-glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--nav-border);
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: var(--nav-shadow);
+    }
+
+    .top-glass-btn {
       width: 36px;
       height: 36px;
-      border-radius: 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .top-glass-btn:hover {
+      background: var(--glass-pill-active);
+    }
+
+    .top-glass-btn:active {
+      transform: scale(0.9);
+    }
+
+    .top-glass-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @keyframes spinOnce {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .top-glass-btn.spinning svg {
+      animation: spinOnce 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Mini-menú desplegable de ••• */
+    .more-menu-wrap {
+      position: relative;
+    }
+
+    .more-menu-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 184px;
+      padding: 6px;
+      border-radius: 18px;
+      border: 1px solid var(--nav-border);
+      background: var(--surface);
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.08);
+      z-index: 105;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.95);
+      transform-origin: top right;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    html[data-theme="dark"] .more-menu-popover {
+      background: rgba(17, 24, 39, 0.94);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    .more-menu-popover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .more-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.14s ease;
+    }
+
+    .more-menu-item:hover {
+      background: var(--surface-soft);
+    }
+
+    .more-menu-item:active {
+      transform: scale(0.97);
+    }
+
+    .more-menu-item svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .more-menu-item.danger {
+      color: var(--expense);
+    }
+
+    .more-menu-item.danger:hover {
+      background: var(--expense-bg);
+    }
+
+    .more-menu-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 8px;
+    }
+
+    /* Hero Saldo Disponible (fondo plano estilo minimalista) */
+    .hero-balance {
+      padding: 4px 2px 18px;
+    }
+
+    .hero-balance-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-balance-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-balance-amount {
+      font-size: clamp(2.15rem, 8.8vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-balance-amount.val-negative {
+      color: var(--expense);
+    }
+
+    .eye-toggle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -191,34 +366,289 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.15s ease, transform 0.14s ease, border-color 0.15s ease;
+      box-shadow: var(--shadow);
+      transition: background 0.15s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .theme-toggle-btn:hover {
+    .eye-toggle-btn:hover {
       background: var(--surface-soft);
     }
 
-    .theme-toggle-btn:active {
-      transform: scale(0.92);
+    .eye-toggle-btn:active {
+      transform: scale(0.9);
     }
 
-    .theme-toggle-btn svg {
-      width: 18px;
-      height: 18px;
+    .eye-toggle-btn svg {
+      width: 19px;
+      height: 19px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2;
+      stroke-width: 1.9;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    @keyframes iconMorphIn {
-      from { opacity: 0; transform: rotate(-90deg) scale(0.6); }
-      to { opacity: 1; transform: rotate(0deg) scale(1); }
+    .hero-month-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
     }
 
-    .theme-toggle-btn.morph svg {
-      animation: iconMorphIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    .hero-month-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      padding-right: 12px;
+    }
+
+    .hero-month-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      padding: 7px 26px 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .hero-month-chevron {
+      position: absolute;
+      right: 11px;
+      pointer-events: none;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .hero-month-chevron svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Vista Configuración */
+    .container.in-config .topbar {
+      display: none;
+    }
+
+    .config-header {
+      margin-bottom: 18px;
+    }
+
+    .config-back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      transition: background 0.15s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .config-back-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .config-back-btn:active {
+      transform: scale(0.92);
+    }
+
+    .config-back-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .config-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .settings-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .settings-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .settings-row:last-child {
+      border-bottom: none;
+    }
+
+    .settings-row:hover {
+      background: var(--hover-tint);
+    }
+
+    .settings-row:active {
+      background: var(--surface-soft);
+    }
+
+    .settings-row-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .settings-row-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .settings-row-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .settings-row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .settings-row-right svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.7;
+    }
+
+    .cat-manager-list {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 14px;
+    }
+
+    .cat-manager-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 4px;
+      border-bottom: 1px solid var(--surface-soft);
+    }
+
+    .cat-manager-row:last-child {
+      border-bottom: none;
+    }
+
+    .cat-manager-name {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .cat-manager-name:hover {
+      background: var(--hover-tint);
+    }
+
+    .coming-soon-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 46px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .coming-soon-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .coming-soon-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .coming-soon-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bottom-dock {
+      display: block;
     }
 
     .btn {
@@ -1681,10 +2111,10 @@
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
       }
       .brand h1 {
-        font-size: 1.24rem;
+        font-size: 1.2rem;
         font-weight: 800;
         line-height: 1.15;
       }
@@ -1698,43 +2128,53 @@
         padding: 7px 10px;
         font-weight: 700;
       }
+      body.on-resumen #monthSelect {
+        display: none;
+      }
 
       .desktop-add-btn {
         display: none;
       }
 
-      /* Barra inferior flotante estilo Liquid Glass con botón central + */
-      .tabs {
+      /* Dock inferior estilo Lucia: cápsula Liquid Glass (4 íconos) a la izquierda + botón circular + a la derecha */
+      .bottom-dock {
         position: fixed;
         top: auto;
         left: 14px;
         right: 14px;
         bottom: calc(14px + env(safe-area-inset-bottom));
         z-index: 90;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .tabs {
+        position: relative;
+        flex: 1;
         margin: 0;
-        border-radius: 28px;
+        border-radius: 999px;
         border: 1px solid var(--nav-border);
         background: var(--nav-bg);
         backdrop-filter: blur(24px) saturate(190%);
         -webkit-backdrop-filter: blur(24px) saturate(190%);
         box-shadow: var(--nav-shadow);
-        padding: 6px 8px;
+        padding: 6px;
         display: grid;
-        grid-template-columns: 1fr 1fr 60px 1fr 1fr;
+        grid-template-columns: repeat(4, 1fr);
         align-items: center;
         gap: 2px;
-        overflow: visible;
+        overflow: hidden;
       }
       .fab-slot {
         display: flex;
         align-items: center;
         justify-content: center;
-        position: relative;
+        flex-shrink: 0;
       }
       .fab-add-btn {
-        width: 50px;
-        height: 50px;
-        margin-top: -12px;
+        width: 58px;
+        height: 58px;
+        margin-top: 0;
         padding: 0;
         border-radius: 9999px;
         border: none;
@@ -1749,7 +2189,7 @@
         cursor: pointer;
         appearance: none;
         -webkit-appearance: none;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), 0 0 0 1px var(--fab-ring), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), 0 0 0 1px var(--fab-ring), inset 0 1px 0 rgba(255, 255, 255, 0.22);
         transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, box-shadow 0.2s ease;
         -webkit-tap-highlight-color: transparent;
       }
@@ -1759,12 +2199,12 @@
       }
       .fab-add-btn svg {
         display: block;
-        width: 24px;
-        height: 24px;
+        width: 25px;
+        height: 25px;
         stroke: currentColor;
         fill: none;
         background: transparent;
-        stroke-width: 2.5;
+        stroke-width: 2.4;
         stroke-linecap: round;
         pointer-events: none;
         will-change: transform;
@@ -1781,14 +2221,14 @@
       }
       .fab-menu {
         top: auto;
-        right: auto;
-        left: 50%;
-        bottom: calc(96px + env(safe-area-inset-bottom));
-        transform: translateX(-50%);
-        align-items: center;
+        left: auto;
+        right: 14px;
+        bottom: calc(84px + env(safe-area-inset-bottom));
+        transform: none;
+        align-items: flex-end;
       }
       .fab-option {
-        min-width: 196px;
+        min-width: 184px;
         justify-content: flex-start;
         padding: 12px 18px;
         font-size: 0.94rem;
@@ -1822,18 +2262,17 @@
       }
       .tab-btn {
         display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 3px;
         min-width: 0;
-        padding: 7px 2px;
-        border-radius: 20px;
+        height: 46px;
+        padding: 0;
+        border-radius: 999px;
         background: transparent;
         color: var(--text-muted);
         text-transform: none;
         outline: none;
-        transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease;
+        transition: color 0.2s ease, transform 0.16s ease;
         -webkit-tap-highlight-color: transparent;
       }
       .tab-icon {
@@ -1842,27 +2281,24 @@
         justify-content: center;
         width: 24px;
         height: 24px;
-        transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
       .tab-icon svg {
-        width: 21px;
-        height: 21px;
+        width: 22px;
+        height: 22px;
         stroke: currentColor;
         fill: none;
-        stroke-width: 1.9;
+        stroke-width: 1.95;
         stroke-linecap: round;
         stroke-linejoin: round;
       }
       .tab-label {
-        font-size: 0.63rem;
-        font-weight: 700;
-        line-height: 1.1;
-        letter-spacing: 0;
+        display: none;
       }
       .tab-slider {
         top: 6px;
         bottom: 6px;
-        border-radius: 20px;
+        border-radius: 999px;
         background: var(--glass-pill-active);
         box-shadow: var(--glass-pill-inset);
       }
@@ -1872,13 +2308,13 @@
         color: var(--primary);
       }
       .tab-btn.active .tab-icon {
-        transform: translateY(-1px) scale(1.06);
+        transform: scale(1.08);
       }
       .tab-btn.active .tab-icon svg {
         stroke-width: 2.25;
       }
       .tab-btn:active {
-        transform: scale(0.93);
+        transform: scale(0.92);
       }
       .tab-badge {
         margin-left: 3px;
@@ -2044,7 +2480,7 @@
   </div>
   <div id="toast" class="toast"></div>
 
-  <div class="container">
+  <div id="appContainer" class="container">
     <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
@@ -2052,52 +2488,88 @@
       </div>
       <div class="topbar-controls">
         <button type="button" id="desktopAddBtn" class="btn btn-primary btn-sm desktop-add-btn">+ Nuevo</button>
-        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" title="Modo nocturno" aria-label="Cambiar modo nocturno"></button>
         <select id="monthSelect" class="control-select" aria-label="Filtrar por mes"></select>
+        <div class="more-menu-wrap">
+          <div class="top-glass-pill">
+            <button type="button" id="refreshBtn" class="top-glass-btn" title="Actualizar" aria-label="Actualizar datos">
+              <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </button>
+            <button type="button" id="moreMenuBtn" class="top-glass-btn" title="Más opciones" aria-label="Más opciones" aria-expanded="false">
+              <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
+            </button>
+          </div>
+          <div id="moreMenuPopover" class="more-menu-popover" role="menu">
+            <button type="button" id="menuConfigBtn" class="more-menu-item" role="menuitem">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Configuración</span>
+            </button>
+            <div class="more-menu-divider"></div>
+            <button type="button" id="menuLogoutBtn" class="more-menu-item danger" role="menuitem">
+              <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span>Salir</span>
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 
-    <!-- Navigation Tabs -->
-    <nav class="tabs" role="tablist">
-      <span id="tabSlider" class="tab-slider" aria-hidden="true"></span>
-      <button class="tab-btn active" data-tab="resumen">
-        <span class="tab-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
-        </span>
-        <span class="tab-label">Resumen</span>
-      </button>
-      <button class="tab-btn" data-tab="movimientos">
-        <span class="tab-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M7 16V4m0 0L3.5 7.5M7 4l3.5 3.5"/><path d="M17 8v12m0 0 3.5-3.5M17 20l-3.5-3.5"/></svg>
-        </span>
-        <span class="tab-label">Movimientos</span>
-      </button>
+    <!-- Navigation Dock (Desktop: tabs arriba / Móvil: cápsula 4 íconos izquierda + botón + derecha) -->
+    <div class="bottom-dock">
+      <nav class="tabs" role="tablist">
+        <span id="tabSlider" class="tab-slider" aria-hidden="true"></span>
+        <button class="tab-btn active" data-tab="resumen" aria-label="Resumen">
+          <span class="tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9.5"/></svg>
+          </span>
+          <span class="tab-label">Resumen</span>
+        </button>
+        <button class="tab-btn" data-tab="movimientos" aria-label="Movimientos">
+          <span class="tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 16V4m0 0L3.5 7.5M7 4l3.5 3.5"/><path d="M17 8v12m0 0 3.5-3.5M17 20l-3.5-3.5"/></svg>
+          </span>
+          <span class="tab-label">Movimientos</span>
+        </button>
+        <button class="tab-btn" data-tab="ahorro" aria-label="Ahorro">
+          <span class="tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M19 7V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2H5"/><path d="M16 14h.01"/></svg>
+          </span>
+          <span class="tab-label">Ahorro</span>
+        </button>
+        <button class="tab-btn" data-tab="fijos" aria-label="Pagos Fijos">
+          <span class="tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2v4m8-4v4M3 10h18"/><path d="m9.5 15.5 1.8 1.8 3.5-3.8"/></svg>
+          </span>
+          <span class="tab-label">Pagos Fijos</span>
+        </button>
+      </nav>
       <div class="fab-slot">
         <button type="button" id="fabAddBtn" class="fab-add-btn" aria-label="Nuevo movimiento" aria-expanded="false">
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </div>
-      <button class="tab-btn" data-tab="ahorro">
-        <span class="tab-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M19 7V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2H5"/><path d="M16 14h.01"/></svg>
-        </span>
-        <span class="tab-label">Ahorro</span>
-      </button>
-      <button class="tab-btn" data-tab="fijos">
-        <span class="tab-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2v4m8-4v4M3 10h18"/><path d="m9.5 15.5 1.8 1.8 3.5-3.8"/></svg>
-        </span>
-        <span class="tab-label">Pagos Fijos</span>
-      </button>
-    </nav>
+    </div>
 
     <!-- ==================== VISTA 1: RESUMEN ==================== -->
     <section id="view-resumen" class="view active">
-      <div class="kpi-grid kpi-grid-5">
-        <div class="card">
-          <div class="kpi-label">Saldo Disponible</div>
-          <div id="kpiAvailable" class="kpi-value">$ 0</div>
+      <div class="hero-balance">
+        <div class="hero-balance-row">
+          <div>
+            <div class="hero-balance-label">Saldo disponible</div>
+            <div id="kpiAvailable" class="hero-balance-amount">$ 0</div>
+          </div>
+          <button type="button" id="privacyToggleBtn" class="eye-toggle-btn" title="Ocultar saldos" aria-label="Ocultar o mostrar saldos"></button>
         </div>
+        <div class="hero-month-row">
+          <div class="hero-month-pill">
+            <select id="heroMonthSelect" class="hero-month-select" aria-label="Seleccionar mes"></select>
+            <span class="hero-month-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m8 9 4-4 4 4"/><path d="m16 15-4 4-4-4"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid kpi-grid-compact">
         <div class="card">
           <div class="kpi-label">Ingresos</div>
           <div id="kpiIncome" class="kpi-value val-income">$ 0</div>
@@ -2425,6 +2897,100 @@
         </div>
       </div>
     </section>
+
+    <!-- ==================== VISTA 5: CONFIGURACIÓN ==================== -->
+    <section id="view-config" class="view">
+      <!-- Menú principal de Configuración -->
+      <div id="configHome">
+        <div class="config-header">
+          <button type="button" id="configBackBtn" class="config-back-btn" aria-label="Volver">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <h2 class="config-title">Configuración</h2>
+        </div>
+
+        <div class="settings-card">
+          <button type="button" id="openConfigCategoriesBtn" class="settings-row">
+            <span class="settings-row-left">
+              <span class="settings-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              </span>
+              <span>Categorías</span>
+            </span>
+            <span class="settings-row-right">
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </button>
+
+          <button type="button" id="openConfigAccountsBtn" class="settings-row">
+            <span class="settings-row-left">
+              <span class="settings-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+              <span>Cuentas y tarjetas</span>
+            </span>
+            <span class="settings-row-right">
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </button>
+
+          <button type="button" id="toggleAppearanceRow" class="settings-row">
+            <span class="settings-row-left">
+              <span class="settings-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/></svg>
+              </span>
+              <span>Apariencia</span>
+            </span>
+            <span class="settings-row-right">
+              <span id="appearanceValueLabel">Claro</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-vista: Categorías -->
+      <div id="configCategories" style="display:none;">
+        <div class="config-header">
+          <button type="button" class="config-back-btn" data-config-back="home" aria-label="Volver a Configuración">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <h2 class="config-title">Categorías</h2>
+        </div>
+
+        <div class="card">
+          <div class="segmented" style="margin-bottom:14px;">
+            <button type="button" id="catTabExpense" class="seg-btn active-expense">Gastos</button>
+            <button type="button" id="catTabIncome" class="seg-btn">Ingresos</button>
+          </div>
+
+          <div id="configCategoryList" class="cat-manager-list"></div>
+
+          <form id="addCategoryForm" class="inline-add" style="margin-top:8px;">
+            <input id="newCategoryName" type="text" class="field-input" placeholder="Nueva categoría" style="padding:8px 11px;" required />
+            <input id="newCategoryColor" type="color" class="color-picker-input" value="#e11d48" title="Color" aria-label="Color de la categoría" />
+            <button type="submit" class="btn btn-primary btn-sm">+ Agregar</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sub-vista: Cuentas y tarjetas (placeholder) -->
+      <div id="configAccounts" style="display:none;">
+        <div class="config-header">
+          <button type="button" class="config-back-btn" data-config-back="home" aria-label="Volver a Configuración">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <h2 class="config-title">Cuentas y tarjetas</h2>
+        </div>
+
+        <div class="coming-soon-card">
+          <div class="coming-soon-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div class="coming-soon-title">Disponible pronto</div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- Menú desplegable hacia arriba del botón + (Ingreso / Gasto / Préstamo) -->
@@ -2521,8 +3087,8 @@
   </div>
 
   <script>
-    const ICON_MOON = '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-    const ICON_SUN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2 12h2.2M19.8 12H22M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"/></svg>';
+    const ICON_EYE = '<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const ICON_EYE_OFF = '<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-6.5 0-10-7-10-7a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 5c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 
     function isDarkMode() {
       return document.documentElement.getAttribute('data-theme') === 'dark';
@@ -2549,16 +3115,8 @@
       const tm = document.getElementById('themeColorMeta');
       if (tm) tm.setAttribute('content', dark ? '#0b1120' : '#f8fafc');
       try { localStorage.setItem('finanzas_theme', dark ? 'dark' : 'light'); } catch (e) {}
-      const btn = document.getElementById('themeToggleBtn');
-      if (btn) {
-        btn.innerHTML = dark ? ICON_SUN : ICON_MOON;
-        btn.title = dark ? 'Modo claro' : 'Modo nocturno';
-        if (rerender) {
-          btn.classList.remove('morph');
-          void btn.offsetWidth;
-          btn.classList.add('morph');
-        }
-      }
+      const appLbl = document.getElementById('appearanceValueLabel');
+      if (appLbl) appLbl.textContent = dark ? 'Oscuro' : 'Claro';
       syncChartTheme();
       if (rerender && state.data) {
         renderSummaryView();
@@ -2574,6 +3132,11 @@
     const state = {
       data: null,
       activeTab: 'resumen',
+      lastMainTab: 'resumen',
+      inConfig: false,
+      configSub: 'home',
+      configCatKind: 'Gasto',
+      hideAmounts: false,
       selectedMonth: '',
       movType: 'Gasto',
       loanMode: 'Préstamo',
@@ -2588,6 +3151,7 @@
         savingsDonut: null
       }
     };
+    try { state.hideAmounts = localStorage.getItem('finanzas_hide_amounts') === '1'; } catch (e) {}
 
     const CHART_COLORS = [
       '#e11d48', '#f59e0b', '#0ea5e9', '#8b5cf6',
@@ -2729,16 +3293,38 @@
      * UTILIDADES DE FORMATO
      * ======================================================================== */
     function formatCOP(val) {
+      if (state.hideAmounts) return '$ ••••••';
       const n = Math.round(Number(val) || 0);
       const sign = n < 0 ? '−' : '';
       return sign + '$ ' + Math.abs(n).toLocaleString('es-CO');
     }
 
     function formatSignedCOP(val) {
+      if (state.hideAmounts) return '$ ••••••';
       const n = Math.round(Number(val) || 0);
       if (n > 0) return '+$ ' + n.toLocaleString('es-CO');
       if (n < 0) return '−$ ' + Math.abs(n).toLocaleString('es-CO');
       return '$ 0';
+    }
+
+    function syncPrivacyUI() {
+      const btn = document.getElementById('privacyToggleBtn');
+      if (!btn) return;
+      btn.innerHTML = state.hideAmounts ? ICON_EYE_OFF : ICON_EYE;
+      btn.title = state.hideAmounts ? 'Mostrar saldos' : 'Ocultar saldos';
+      btn.setAttribute('aria-pressed', state.hideAmounts ? 'true' : 'false');
+    }
+
+    function togglePrivacyMode() {
+      state.hideAmounts = !state.hideAmounts;
+      try { localStorage.setItem('finanzas_hide_amounts', state.hideAmounts ? '1' : '0'); } catch (e) {}
+      syncPrivacyUI();
+      if (state.data) {
+        renderSummaryView();
+        renderMovementsView();
+        renderSavingsView();
+        renderFixedView();
+      }
     }
 
     function animateNumber(el, targetVal, formatter) {
@@ -2748,6 +3334,11 @@
       if (el._rafId) {
         cancelAnimationFrame(el._rafId);
         el._rafId = null;
+      }
+      if (state.hideAmounts) {
+        el.dataset.numVal = String(to);
+        el.textContent = '$ ••••••';
+        return;
       }
       const hasPrev = el.dataset.numVal !== undefined;
       const from = hasPrev ? Number(el.dataset.numVal) : 0;
@@ -2778,7 +3369,11 @@
     function updateTabSlider(instant) {
       const slider = document.getElementById('tabSlider');
       const activeBtn = document.querySelector('.tabs .tab-btn.active');
-      if (!slider || !activeBtn) return;
+      if (!slider) return;
+      if (!activeBtn) {
+        slider.style.opacity = '0';
+        return;
+      }
       if (instant) slider.classList.add('no-anim');
       slider.style.width = activeBtn.offsetWidth + 'px';
       slider.style.transform = 'translateX(' + activeBtn.offsetLeft + 'px)';
@@ -2790,6 +3385,7 @@
     }
 
     function formatUSD(val) {
+      if (state.hideAmounts) return 'US$ ••••';
       const n = Math.round((Number(val) || 0) * 100) / 100;
       const sign = n < 0 ? '−' : '';
       return sign + 'US$ ' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -3052,6 +3648,7 @@
       renderMovementsView();
       renderSavingsView();
       renderFixedView();
+      renderConfigCategories();
     }
 
     /* ========================================================================
@@ -3067,6 +3664,15 @@
       ).join('') +
         `<option value="ALL" ${d.activeMonthKey === 'ALL' ? 'selected' : ''}>${isMobile ? 'Todo' : 'Todo el historial'}</option>`;
       sel.innerHTML = optionsHtml;
+
+      const heroSel = document.getElementById('heroMonthSelect');
+      if (heroSel) {
+        heroSel.innerHTML = d.availableMonths.map((mk) =>
+          `<option value="${escapeHtml(mk)}" ${mk === d.activeMonthKey ? 'selected' : ''}>${escapeHtml(formatMonthLong(mk))}</option>`
+        ).join('') +
+          `<option value="ALL" ${d.activeMonthKey === 'ALL' ? 'selected' : ''}>Todo el historial</option>`;
+      }
+      document.body.classList.toggle('on-resumen', !state.inConfig && state.activeTab === 'resumen');
     }
 
     function renderSelectOptions() {
@@ -3957,13 +4563,257 @@
       document.getElementById('cancelFixedEditBtn').style.display = 'none';
     }
 
+    function setMoreMenuOpen(open) {
+      const pop = document.getElementById('moreMenuPopover');
+      const btn = document.getElementById('moreMenuBtn');
+      const isOpen = Boolean(open);
+      if (pop) pop.classList.toggle('open', isOpen);
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function showConfigSub(sub) {
+      state.configSub = sub || 'home';
+      const home = document.getElementById('configHome');
+      const cats = document.getElementById('configCategories');
+      const accs = document.getElementById('configAccounts');
+      if (home) home.style.display = state.configSub === 'home' ? 'block' : 'none';
+      if (cats) cats.style.display = state.configSub === 'categories' ? 'block' : 'none';
+      if (accs) accs.style.display = state.configSub === 'accounts' ? 'block' : 'none';
+      if (state.configSub === 'categories') renderConfigCategories();
+      if (window.innerWidth <= 640) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function openConfigView() {
+      setMoreMenuOpen(false);
+      setFabMenuOpen(false);
+      if (!state.inConfig) {
+        state.lastMainTab = state.activeTab || 'resumen';
+      }
+      state.inConfig = true;
+      const appCont = document.getElementById('appContainer');
+      if (appCont) appCont.classList.add('in-config');
+      document.body.classList.remove('on-resumen');
+
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      updateTabSlider(false);
+
+      document.querySelectorAll('.view').forEach((v) => {
+        const isCfg = v.id === 'view-config';
+        v.classList.remove('slide-from-right', 'slide-from-left');
+        v.classList.toggle('active', isCfg);
+        if (isCfg) {
+          void v.offsetWidth;
+          v.classList.add('slide-from-right');
+        }
+      });
+      showConfigSub('home');
+    }
+
+    function closeConfigView(targetTab) {
+      const dest = targetTab || state.lastMainTab || 'resumen';
+      state.inConfig = false;
+      state.activeTab = dest;
+      const appCont = document.getElementById('appContainer');
+      if (appCont) appCont.classList.remove('in-config');
+      document.body.classList.toggle('on-resumen', dest === 'resumen');
+
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === dest);
+      });
+      updateTabSlider(false);
+
+      document.querySelectorAll('.view').forEach((v) => {
+        const isTarget = v.id === 'view-' + dest;
+        v.classList.remove('slide-from-right', 'slide-from-left');
+        v.classList.toggle('active', isTarget);
+        if (isTarget) {
+          void v.offsetWidth;
+          v.classList.add('slide-from-left');
+        }
+      });
+      setTimeout(() => {
+        if (dest === 'resumen') {
+          if (state.charts.expenseDonut) state.charts.expenseDonut.resize();
+          if (state.charts.trendBar) state.charts.trendBar.resize();
+        } else if (dest === 'ahorro') {
+          if (state.charts.savingsDonut) state.charts.savingsDonut.resize();
+        }
+      }, 20);
+    }
+
+    function renderConfigCategories() {
+      const container = document.getElementById('configCategoryList');
+      if (!container || !state.data || !state.data.config) return;
+      const cfg = state.data.config;
+      const isInc = state.configCatKind === 'Ingreso';
+      const list = isInc ? (cfg.incomeCategories || []) : (cfg.expenseCategories || []);
+      const colorMap = isInc ? (cfg.incomeCategoryColors || {}) : (cfg.expenseCategoryColors || {});
+      const palette = isInc ? ['#059669', '#0ea5e9', '#10b981', '#14b8a6', '#6366f1', '#f59e0b', '#ec4899', '#8b5cf6'] : CHART_COLORS;
+
+      const expTab = document.getElementById('catTabExpense');
+      const incTab = document.getElementById('catTabIncome');
+      if (expTab) expTab.className = 'seg-btn ' + (!isInc ? 'active-expense' : '');
+      if (incTab) incTab.className = 'seg-btn ' + (isInc ? 'active-income' : '');
+
+      if (!list.length) {
+        container.innerHTML = '<div class="empty-state">Sin categorías.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map((cat, idx) => {
+        const rawCol = colorMap[cat] || colorMap[cat.toLowerCase()] || palette[idx % palette.length];
+        return `
+          <div class="cat-manager-row">
+            <input type="color" class="bucket-color-dot" value="${escapeHtml(rawCol)}" data-cfg-cat-color="1" data-cat-kind="${escapeHtml(state.configCatKind)}" data-cat-name="${escapeHtml(cat)}" title="Cambiar color" aria-label="Cambiar color" />
+            <span class="cat-manager-name" data-cfg-cat-rename="1" data-cat-kind="${escapeHtml(state.configCatKind)}" data-cat-name="${escapeHtml(cat)}">${escapeHtml(cat)}</span>
+            <button type="button" class="btn-icon-delete" data-action="delete-category" data-cat-kind="${escapeHtml(state.configCatKind)}" data-cat-name="${escapeHtml(cat)}" title="Eliminar" aria-label="Eliminar">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startCategoryRename(nameEl) {
+      if (!nameEl || nameEl.dataset.editing === '1') return;
+      const kind = nameEl.dataset.catKind;
+      const oldName = nameEl.dataset.catName;
+      nameEl.dataset.editing = '1';
+      let committed = false;
+
+      const cancel = () => {
+        if (committed) return;
+        committed = true;
+        renderConfigCategories();
+      };
+
+      const save = (val) => {
+        if (committed) return;
+        committed = true;
+        const clean = String(val || '').trim();
+        if (!clean || clean === oldName) {
+          renderConfigCategories();
+          return;
+        }
+        runServer('renameCategory', [kind, oldName, clean, state.selectedMonth], (data) => {
+          applyDashboardData(data);
+          showToast('Categoría actualizada.');
+        });
+      };
+
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'inline-editor';
+      inp.value = oldName;
+      nameEl.innerHTML = '';
+      nameEl.appendChild(inp);
+      inp.focus();
+      inp.select();
+
+      inp.addEventListener('blur', () => save(inp.value));
+      inp.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          save(inp.value);
+        } else if (ev.key === 'Escape') {
+          ev.preventDefault();
+          cancel();
+        }
+      });
+    }
+
     /* ========================================================================
      * EVENTOS
      * ======================================================================== */
     document.addEventListener('DOMContentLoaded', () => {
       applyTheme(isDarkMode() ? 'dark' : 'light', false);
-      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      syncPrivacyUI();
+      document.body.classList.add('on-resumen');
+
+      document.getElementById('privacyToggleBtn').addEventListener('click', togglePrivacyMode);
+
+      document.getElementById('refreshBtn').addEventListener('click', () => {
+        const btn = document.getElementById('refreshBtn');
+        btn.classList.remove('spinning');
+        void btn.offsetWidth;
+        btn.classList.add('spinning');
+        loadDashboard(state.selectedMonth);
+      });
+
+      document.getElementById('moreMenuBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const pop = document.getElementById('moreMenuPopover');
+        setMoreMenuOpen(!pop.classList.contains('open'));
+      });
+
+      document.getElementById('menuConfigBtn').addEventListener('click', () => {
+        openConfigView();
+      });
+
+      document.getElementById('menuLogoutBtn').addEventListener('click', () => {
+        setMoreMenuOpen(false);
+        sessionPin = '';
+        try { localStorage.removeItem('finanzas_pin'); } catch (e) {}
+        showPinOverlay('');
+      });
+
+      document.getElementById('configBackBtn').addEventListener('click', () => {
+        closeConfigView();
+      });
+
+      document.querySelectorAll('[data-config-back="home"]').forEach((btn) => {
+        btn.addEventListener('click', () => showConfigSub('home'));
+      });
+
+      document.getElementById('openConfigCategoriesBtn').addEventListener('click', () => {
+        showConfigSub('categories');
+      });
+
+      document.getElementById('openConfigAccountsBtn').addEventListener('click', () => {
+        showConfigSub('accounts');
+      });
+
+      document.getElementById('toggleAppearanceRow').addEventListener('click', () => {
         applyTheme(isDarkMode() ? 'light' : 'dark', true);
+      });
+
+      document.getElementById('catTabExpense').addEventListener('click', () => {
+        state.configCatKind = 'Gasto';
+        document.getElementById('newCategoryColor').value = '#e11d48';
+        renderConfigCategories();
+      });
+
+      document.getElementById('catTabIncome').addEventListener('click', () => {
+        state.configCatKind = 'Ingreso';
+        document.getElementById('newCategoryColor').value = '#059669';
+        renderConfigCategories();
+      });
+
+      document.getElementById('addCategoryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('newCategoryName');
+        const col = document.getElementById('newCategoryColor');
+        const name = inp.value.trim();
+        if (!name) return;
+        runServer('addCategory', [state.configCatKind, name, col.value, state.selectedMonth], (data) => {
+          inp.value = '';
+          applyDashboardData(data);
+          showToast('Categoría agregada.');
+        });
+      });
+
+      document.getElementById('configCategoryList').addEventListener('change', (e) => {
+        const picker = e.target.closest('input[data-cfg-cat-color]');
+        if (!picker) return;
+        runServer('updateCategoryColor', [picker.dataset.catKind, picker.dataset.catName, picker.value, state.selectedMonth], (data) => {
+          applyDashboardData(data);
+          showToast('Color actualizado.');
+        });
+      });
+
+      document.getElementById('configCategoryList').addEventListener('click', (e) => {
+        const nameEl = e.target.closest('[data-cfg-cat-rename]');
+        if (nameEl) startCategoryRename(nameEl);
       });
 
       attachAmountFormatter(document.getElementById('movAmount'));
@@ -4002,12 +4852,19 @@
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           setFabMenuOpen(false);
+          setMoreMenuOpen(false);
           const nextTab = btn.dataset.tab;
+          if (state.inConfig) {
+            closeConfigView(nextTab);
+            if (window.innerWidth <= 640) window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
           if (nextTab === state.activeTab) return;
           const oldIdx = TAB_ORDER.indexOf(state.activeTab);
           const newIdx = TAB_ORDER.indexOf(nextTab);
           const slideCls = newIdx > oldIdx ? 'slide-from-right' : 'slide-from-left';
           state.activeTab = nextTab;
+          document.body.classList.toggle('on-resumen', state.activeTab === 'resumen');
 
           document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
           updateTabSlider(false);
@@ -4057,8 +4914,11 @@
         if (e.target === e.currentTarget) closeMovementSheet();
       });
 
-      // Selector de mes (formato compacto en móvil)
+      // Selector de mes (topbar + pill del hero sincronizados)
       document.getElementById('monthSelect').addEventListener('change', (e) => {
+        loadDashboard(e.target.value);
+      });
+      document.getElementById('heroMonthSelect').addEventListener('change', (e) => {
         loadDashboard(e.target.value);
       });
       let lastWasMobile = window.innerWidth <= 640;
@@ -4449,6 +5309,7 @@
         if (ev.key === 'Escape') {
           clearInlineConfirm();
           setFabMenuOpen(false);
+          setMoreMenuOpen(false);
           closeMovementSheet();
         }
       });
@@ -4475,9 +5336,12 @@
 
       // Delegación global de acciones (eliminar, editar, pagar, accesos rápidos)
       document.body.addEventListener('click', (e) => {
+        if (!e.target.closest('.more-menu-wrap')) {
+          setMoreMenuOpen(false);
+        }
         if (!e.target.closest('.inline-confirm')) {
           const clickedAction = e.target.closest('[data-action]');
-          if (!clickedAction || !['delete-mov', 'delete-sav', 'delete-fixed'].includes(clickedAction.dataset.action)) {
+          if (!clickedAction || !['delete-mov', 'delete-sav', 'delete-fixed', 'delete-category'].includes(clickedAction.dataset.action)) {
             clearInlineConfirm();
           }
         }
@@ -4486,7 +5350,17 @@
         const action = btn.dataset.action;
         const id = btn.dataset.id;
 
-        if (action === 'repay-loan') {
+        if (action === 'delete-category') {
+          e.stopPropagation();
+          const kind = btn.dataset.catKind;
+          const catName = btn.dataset.catName;
+          askInlineConfirm(btn, () => {
+            runServer('deleteCategory', [kind, catName, state.selectedMonth], (data) => {
+              applyDashboardData(data);
+              showToast('Categoría eliminada.');
+            });
+          });
+        } else if (action === 'repay-loan') {
           const person = btn.dataset.person;
           const owed = parseInt(btn.dataset.balance, 10) || 0;
           const slot = btn.closest('.loan-repay-slot');
