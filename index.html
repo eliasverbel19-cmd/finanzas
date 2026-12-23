@@ -1121,6 +1121,117 @@
       animation: expandReveal 0.18s ease;
     }
 
+    /* Detalle de Movimiento (Sheet al tocar un movimiento) */
+    .mov-row-clickable {
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .mov-row-clickable:hover {
+      background: var(--hover-tint);
+    }
+
+    .mov-row-clickable:active {
+      background: var(--surface-soft);
+    }
+
+    .mov-detail-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 6px 0 18px;
+    }
+
+    .mov-detail-logo-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .mov-detail-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mov-detail-logo-fallback {
+      width: 100%;
+      height: 100%;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 1.75rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+    }
+
+    .mov-detail-amount {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .mov-detail-type-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .mov-detail-list {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .mov-detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .mov-detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .mov-detail-key {
+      color: var(--text-muted);
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+
+    .mov-detail-val {
+      color: var(--text);
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .mov-detail-actions {
+      display: flex;
+      gap: 10px;
+    }
+
     .bottom-dock {
       display: block;
     }
@@ -2914,8 +3025,8 @@
         justify-content: center;
         gap: 3px;
         padding-bottom: 2px;
-        font-size: 0.84rem;
-        font-weight: 100;
+        font-size: 0.86rem;
+        font-weight: 300;
         line-height: 1.25;
         overflow-wrap: break-word;
         word-break: break-word;
@@ -2923,22 +3034,22 @@
       #view-movimientos .desc-desktop { display: none; }
       #view-movimientos .desc-mobile {
         display: block;
-        font-size: 0.84rem;
-        font-weight: 100;
+        font-size: 0.86rem;
+        font-weight: 300;
         color: var(--text);
       }
       #view-movimientos .mov-mobile-date {
         display: block;
-        font-size: 0.71rem;
-        font-weight: 100;
+        font-size: 0.72rem;
+        font-weight: 300;
         color: var(--text-muted);
         line-height: 1.15;
       }
       #view-movimientos .mov-col-amount {
         order: 3;
         flex: 0 0 auto;
-        font-size: 0.88rem;
-        font-weight: 100 !important;
+        font-size: 0.9rem;
+        font-weight: 300 !important;
         white-space: nowrap;
         text-align: right;
         font-variant-numeric: tabular-nums;
@@ -3652,6 +3763,103 @@
       <span class="fab-opt-badge loan">⇄</span>
       <span>Préstamo</span>
     </button>
+  </div>
+
+  <!-- Drawer / Hoja inferior de Detalle de Movimiento -->
+  <div id="movDetailOverlay" class="mov-sheet-overlay" role="dialog" aria-modal="true" aria-label="Detalle del movimiento">
+    <div class="mov-sheet">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; justify-content:flex-end; margin-bottom:-6px;">
+        <button type="button" id="closeMovDetailBtn" class="btn-icon-delete" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="mov-detail-hero">
+        <div id="movDetailLogoWrap" class="mov-detail-logo-wrap"></div>
+        <div id="movDetailAmount" class="mov-detail-amount">$ 0</div>
+        <div id="movDetailTypePill" class="mov-detail-type-pill"></div>
+      </div>
+
+      <!-- Vista de lectura -->
+      <div id="movDetailRead">
+        <div class="mov-detail-list">
+          <div class="mov-detail-row">
+            <span class="mov-detail-key">Lugar</span>
+            <span id="movDetailPlace" class="mov-detail-val">—</span>
+          </div>
+          <div class="mov-detail-row">
+            <span id="movDetailCatKey" class="mov-detail-key">Categoría</span>
+            <span id="movDetailCategory" class="mov-detail-val">—</span>
+          </div>
+          <div class="mov-detail-row">
+            <span class="mov-detail-key">Fecha</span>
+            <span id="movDetailDate" class="mov-detail-val">—</span>
+          </div>
+          <div class="mov-detail-row">
+            <span class="mov-detail-key">Método de pago</span>
+            <span id="movDetailPayment" class="mov-detail-val">Disponible</span>
+          </div>
+          <div id="movDetailTitheRow" class="mov-detail-row" style="display:none;">
+            <span class="mov-detail-key">Diezmo</span>
+            <span id="movDetailTithe" class="mov-detail-val">$ 0</span>
+          </div>
+        </div>
+
+        <div class="mov-detail-actions">
+          <button type="button" id="movDetailEditBtn" class="btn btn-primary" style="flex:1;">Editar</button>
+          <button type="button" id="movDetailDeleteBtn" class="btn btn-outline" style="color:var(--expense); border-color:var(--expense-bg);">Eliminar</button>
+        </div>
+      </div>
+
+      <!-- Vista de edición -->
+      <form id="movDetailEditForm" style="display:none;">
+        <div class="field">
+          <label for="detAmountInput">Valor (COP)</label>
+          <div class="amount-wrap">
+            <span class="amount-prefix">$</span>
+            <input id="detAmountInput" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" required autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="detPlaceInput">Lugar</label>
+          <input id="detPlaceInput" type="text" class="field-input" placeholder="Lugar o descripción" />
+        </div>
+
+        <div id="detCatSelectWrap" class="field">
+          <label for="detCatSelect">Categoría</label>
+          <select id="detCatSelect" class="field-input"></select>
+        </div>
+
+        <div id="detPersonWrap" class="field" style="display:none;">
+          <label for="detPersonInput">Persona</label>
+          <input id="detPersonInput" type="text" class="field-input" placeholder="Nombre" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="detDateInput">Fecha</label>
+            <input id="detDateInput" type="date" class="field-input" required />
+          </div>
+          <div class="field">
+            <label for="detPaymentSelect">Método de pago</label>
+            <select id="detPaymentSelect" class="field-input"></select>
+          </div>
+        </div>
+
+        <div id="detTitheWrap" class="field" style="display:none;">
+          <label for="detTitheInput">Diezmo (COP)</label>
+          <div class="amount-wrap">
+            <span class="amount-prefix">$</span>
+            <input id="detTitheInput" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="mov-detail-actions">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Guardar</button>
+          <button type="button" id="movDetailCancelEditBtn" class="btn btn-outline">Cancelar</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Drawer / Hoja inferior de Registrar Movimiento -->
@@ -4687,13 +4895,13 @@
             : `<span class="tithe-add-btn">+ Diezmo</span>`)
           : '<span style="color:var(--text-muted);">—</span>';
         return `
-          <tr>
+          <tr class="mov-row-clickable" data-mov-id="${escapeHtml(m.id)}">
             <td class="mov-logo-cell">${logoHtml}</td>
-            <td class="editable-cell mov-col-date" data-edit-id="${escapeHtml(m.id)}" data-edit-field="date"><span class="date-full">${escapeHtml(m.date)}</span><span class="date-short">${escapeHtml(formatDateShortDM(m.date))}</span></td>
-            <td class="editable-cell mov-col-cat" data-edit-id="${escapeHtml(m.id)}" data-edit-field="category"><span class="badge ${badgeCls}">${escapeHtml(badgeText)}</span></td>
-            <td class="editable-cell mov-col-desc" data-edit-id="${escapeHtml(m.id)}" data-edit-field="description"><span class="desc-desktop">${escapeHtml(m.description || '—')}</span><span class="desc-mobile">${escapeHtml(m.description || badgeText)}</span><span class="mov-mobile-date">${escapeHtml(formatDateShortDM(m.date))}</span></td>
-            <td class="mov-col-tithe ${isInc ? 'editable-cell' : ''}" style="text-align:right;" ${isInc ? `data-edit-id="${escapeHtml(m.id)}" data-edit-field="tithe"` : ''}>${titheContent}</td>
-            <td class="editable-cell mov-col-amount ${amountCls}" style="text-align:right; font-weight:700;" data-edit-id="${escapeHtml(m.id)}" data-edit-field="amount">
+            <td class="mov-col-date"><span class="date-full">${escapeHtml(m.date)}</span><span class="date-short">${escapeHtml(formatDateShortDM(m.date))}</span></td>
+            <td class="mov-col-cat"><span class="badge ${badgeCls}">${escapeHtml(badgeText)}</span></td>
+            <td class="mov-col-desc"><span class="desc-desktop">${escapeHtml(m.description || '—')}</span><span class="desc-mobile">${escapeHtml(m.description || badgeText)}</span><span class="mov-mobile-date">${escapeHtml(formatDateShortDM(m.date))}</span></td>
+            <td class="mov-col-tithe" style="text-align:right;">${titheContent}</td>
+            <td class="mov-col-amount ${amountCls}" style="text-align:right; font-weight:700;">
               ${amountSign}${formatCOP(m.amount)}
             </td>
             <td class="mov-col-del" style="text-align:right; white-space:nowrap;">
@@ -6288,7 +6496,203 @@
           setFabMenuOpen(false);
           setMoreMenuOpen(false);
           closeMovementSheet();
+          closeMovementDetail();
         }
+      });
+
+      // Detalle de movimiento (al tocar cualquier fila de Movimientos)
+      const MOV_PM_STORAGE_KEY = 'finanzas_mov_pm_v1';
+      let activeDetailMovId = '';
+
+      function getMovPaymentMethod(movId) {
+        try {
+          const map = JSON.parse(localStorage.getItem(MOV_PM_STORAGE_KEY) || '{}');
+          return map[movId] || 'Disponible';
+        } catch (e) {
+          return 'Disponible';
+        }
+      }
+
+      function setMovPaymentMethod(movId, method) {
+        try {
+          const map = JSON.parse(localStorage.getItem(MOV_PM_STORAGE_KEY) || '{}');
+          map[movId] = method || 'Disponible';
+          localStorage.setItem(MOV_PM_STORAGE_KEY, JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function buildPaymentMethodOptions(selected) {
+        const base = ['Disponible', 'Efectivo'];
+        const cards = loadCards().map((c) => c.name);
+        const all = Array.from(new Set([...base, ...cards, selected || 'Disponible']));
+        return all.map((pm) =>
+          `<option value="${escapeHtml(pm)}" ${pm === selected ? 'selected' : ''}>${escapeHtml(pm)}</option>`
+        ).join('');
+      }
+
+      function openMovementDetail(movId) {
+        const m = state.data && state.data.movements.find((x) => x.id === movId);
+        if (!m) return;
+        activeDetailMovId = movId;
+
+        const isInc = m.type === 'Ingreso';
+        const isLoan = m.type === 'Préstamo';
+        const isReturn = m.type === 'Devolución';
+        const amountCls = (isLoan || isReturn) ? 'val-loan' : (isInc ? 'val-income' : 'val-mov-expense');
+        const amountSign = (isInc || isReturn) ? '+' : '−';
+        const logoSrc = resolveLogoSrc(m.description, m.category, m.type);
+
+        const logoWrap = document.getElementById('movDetailLogoWrap');
+        if (logoSrc) {
+          logoWrap.innerHTML = `<img src="${logoSrc}" alt="" />`;
+        } else {
+          const initial = String(m.description || m.category || m.type || '?').trim().charAt(0) || '?';
+          logoWrap.innerHTML = `<span class="mov-detail-logo-fallback">${escapeHtml(initial)}</span>`;
+        }
+
+        const amtEl = document.getElementById('movDetailAmount');
+        amtEl.className = 'mov-detail-amount ' + amountCls;
+        amtEl.textContent = amountSign + formatCOP(m.amount);
+
+        document.getElementById('movDetailTypePill').textContent = isReturn ? 'Cobro de préstamo' : m.type;
+        document.getElementById('movDetailPlace').textContent = m.description || '—';
+        document.getElementById('movDetailCatKey').textContent = (isLoan || isReturn) ? 'Persona' : 'Categoría';
+        document.getElementById('movDetailCategory').textContent = m.category || '—';
+        document.getElementById('movDetailDate').textContent = m.date || '—';
+        document.getElementById('movDetailPayment').textContent = getMovPaymentMethod(m.id);
+
+        const titheRow = document.getElementById('movDetailTitheRow');
+        if (isInc) {
+          titheRow.style.display = 'flex';
+          document.getElementById('movDetailTithe').textContent = m.tithe > 0 ? formatCOP(m.tithe) : '$ 0';
+        } else {
+          titheRow.style.display = 'none';
+        }
+
+        document.getElementById('movDetailRead').style.display = 'block';
+        document.getElementById('movDetailEditForm').style.display = 'none';
+        document.getElementById('movDetailOverlay').classList.add('open');
+      }
+
+      function closeMovementDetail() {
+        clearInlineConfirm();
+        const ov = document.getElementById('movDetailOverlay');
+        if (ov) ov.classList.remove('open');
+      }
+
+      function enterMovementDetailEdit() {
+        const m = state.data && state.data.movements.find((x) => x.id === activeDetailMovId);
+        if (!m) return;
+        const isInc = m.type === 'Ingreso';
+        const isLoanLike = m.type === 'Préstamo' || m.type === 'Devolución';
+
+        document.getElementById('detAmountInput').value = m.amount > 0 ? m.amount.toLocaleString('es-CO') : '';
+        document.getElementById('detPlaceInput').value = m.description || '';
+        document.getElementById('detDateInput').value = m.date || '';
+
+        const catWrap = document.getElementById('detCatSelectWrap');
+        const personWrap = document.getElementById('detPersonWrap');
+        if (isLoanLike) {
+          catWrap.style.display = 'none';
+          personWrap.style.display = 'block';
+          document.getElementById('detPersonInput').value = m.category || '';
+        } else {
+          catWrap.style.display = 'block';
+          personWrap.style.display = 'none';
+          const opts = isInc ? state.data.config.incomeCategories : state.data.config.expenseCategories;
+          const uniqueOpts = opts.includes(m.category) ? opts : [m.category, ...opts];
+          document.getElementById('detCatSelect').innerHTML = uniqueOpts.map((c) =>
+            `<option value="${escapeHtml(c)}" ${c === m.category ? 'selected' : ''}>${escapeHtml(c)}</option>`
+          ).join('');
+        }
+
+        document.getElementById('detPaymentSelect').innerHTML = buildPaymentMethodOptions(getMovPaymentMethod(m.id));
+
+        const titheWrap = document.getElementById('detTitheWrap');
+        if (isInc) {
+          titheWrap.style.display = 'block';
+          document.getElementById('detTitheInput').value = m.tithe > 0 ? m.tithe.toLocaleString('es-CO') : '';
+        } else {
+          titheWrap.style.display = 'none';
+        }
+
+        document.getElementById('movDetailRead').style.display = 'none';
+        document.getElementById('movDetailEditForm').style.display = 'block';
+      }
+
+      attachAmountFormatter(document.getElementById('detAmountInput'));
+      attachAmountFormatter(document.getElementById('detTitheInput'));
+
+      document.getElementById('closeMovDetailBtn').addEventListener('click', closeMovementDetail);
+      document.getElementById('movDetailOverlay').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeMovementDetail();
+      });
+      document.getElementById('movDetailEditBtn').addEventListener('click', enterMovementDetailEdit);
+      document.getElementById('movDetailCancelEditBtn').addEventListener('click', () => {
+        document.getElementById('movDetailEditForm').style.display = 'none';
+        document.getElementById('movDetailRead').style.display = 'block';
+      });
+      document.getElementById('movDetailDeleteBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!activeDetailMovId) return;
+        const delId = activeDetailMovId;
+        askInlineConfirm(e.currentTarget, () => {
+          runServer('deleteMovement', [delId, state.selectedMonth], (data) => {
+            closeMovementDetail();
+            applyDashboardData(data);
+            showToast('Movimiento eliminado.');
+          });
+        });
+      });
+
+      document.getElementById('movDetailEditForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const m = state.data && state.data.movements.find((x) => x.id === activeDetailMovId);
+        if (!m) return;
+        const isInc = m.type === 'Ingreso';
+        const isLoanLike = m.type === 'Préstamo' || m.type === 'Devolución';
+
+        const newAmount = parseCOP(document.getElementById('detAmountInput').value);
+        if (newAmount <= 0) {
+          showToast('Ingresa un valor mayor a $ 0.', true);
+          return;
+        }
+        const newDesc = document.getElementById('detPlaceInput').value.trim();
+        const newCat = isLoanLike
+          ? document.getElementById('detPersonInput').value.trim()
+          : document.getElementById('detCatSelect').value;
+        const newDate = document.getElementById('detDateInput').value;
+        const newPm = document.getElementById('detPaymentSelect').value;
+        const newTithe = isInc ? parseCOP(document.getElementById('detTitheInput').value) : 0;
+
+        setMovPaymentMethod(m.id, newPm);
+
+        const updates = [];
+        if (newAmount !== m.amount) updates.push(['amount', newAmount]);
+        if (newDesc !== String(m.description || '').trim()) updates.push(['description', newDesc]);
+        if (newCat && newCat !== m.category) updates.push(['category', newCat]);
+        if (newDate && newDate !== m.date) updates.push(['date', newDate]);
+        if (isInc && newTithe !== (m.tithe || 0)) updates.push(['tithe', newTithe]);
+
+        if (!updates.length) {
+          openMovementDetail(m.id);
+          showToast('Actualizado.');
+          return;
+        }
+
+        const runNext = (idx) => {
+          const [field, val] = updates[idx];
+          runServer('updateMovementField', [m.id, field, val, state.selectedMonth], (data) => {
+            applyDashboardData(data);
+            if (idx + 1 < updates.length) {
+              setTimeout(() => runNext(idx + 1), 580);
+            } else {
+              openMovementDetail(m.id);
+              showToast('Movimiento actualizado.');
+            }
+          });
+        };
+        runNext(0);
       });
 
       // Pagar todos los pendientes
@@ -6304,11 +6708,12 @@
         }, true);
       });
 
-      // Edición inline al hacer clic en cualquier celda editable de Movimientos
+      // Al tocar un movimiento se abre la pestaña de detalles (sin edición inline accidental)
       document.getElementById('movementsTableBody').addEventListener('click', (e) => {
-        const cell = e.target.closest('td[data-edit-field]');
-        if (!cell || cell.dataset.editing === '1') return;
-        startInlineEdit(cell);
+        if (e.target.closest('[data-action="delete-mov"]') || e.target.closest('.inline-confirm')) return;
+        const row = e.target.closest('tr[data-mov-id]');
+        if (!row) return;
+        openMovementDetail(row.dataset.movId);
       });
 
       // Delegación global de acciones (eliminar, editar, pagar, accesos rápidos)
