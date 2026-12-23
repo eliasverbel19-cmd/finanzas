@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta id="appleStatusBarMeta" name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Finanzas" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta id="themeColorMeta" name="theme-color" content="#f8fafc" />
@@ -24,6 +24,8 @@
           document.documentElement.setAttribute('data-theme', 'dark');
           var tm = document.getElementById('themeColorMeta');
           if (tm) tm.setAttribute('content', '#0b1120');
+          var sb = document.getElementById('appleStatusBarMeta');
+          if (sb) sb.setAttribute('content', 'black-translucent');
         }
       } catch (e) {}
     })();
@@ -125,6 +127,10 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg);
+    }
 
     body {
       font-family: 'Outfit', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -1135,21 +1141,60 @@
       background: var(--surface-soft);
     }
 
+    .mov-detail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .mov-detail-glass-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--nav-border);
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px) saturate(185%);
+      -webkit-backdrop-filter: blur(20px) saturate(185%);
+      box-shadow: var(--nav-shadow);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mov-detail-glass-btn:active {
+      transform: scale(0.9);
+    }
+
+    .mov-detail-glass-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     .mov-detail-hero {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 6px 0 18px;
+      padding: 6px 0 22px;
     }
 
     .mov-detail-logo-wrap {
-      width: 78px;
-      height: 78px;
-      border-radius: 20px;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
       background: #ffffff;
       border: 1px solid var(--border);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1169,7 +1214,7 @@
       height: 100%;
       background: var(--surface-soft);
       color: var(--text);
-      font-size: 1.75rem;
+      font-size: 1.85rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -1177,27 +1222,96 @@
       text-transform: uppercase;
     }
 
+    .mov-detail-place-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .mov-detail-type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--loan-bg);
+      color: var(--loan);
+    }
+
+    .mov-detail-type-pill .pill-mini-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .mov-detail-type-pill.is-income {
+      background: var(--income-bg);
+      color: var(--income);
+    }
+
+    .mov-detail-type-pill.is-expense {
+      background: var(--loan-bg);
+      color: var(--loan);
+    }
+
+    .mov-detail-summary-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 18px;
+      border-radius: 20px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
     .mov-detail-amount {
-      font-size: 2.15rem;
+      font-size: 1.65rem;
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
-      margin-bottom: 4px;
+      color: var(--text);
     }
 
-    .mov-detail-type-pill {
-      font-size: 0.78rem;
-      font-weight: 600;
+    .mov-detail-amount-sub {
+      font-size: 0.82rem;
+      font-weight: 400;
       color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .mov-detail-date-col {
+      text-align: right;
+    }
+
+    .mov-detail-date-lbl {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .mov-detail-date-short {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
     }
 
     .mov-detail-list {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 20px;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
 
     .mov-detail-row {
@@ -1205,9 +1319,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 13px 15px;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
+      font-size: 0.93rem;
     }
 
     .mov-detail-row:last-child {
@@ -1215,14 +1329,28 @@
     }
 
     .mov-detail-key {
-      color: var(--text-muted);
-      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 500;
       flex-shrink: 0;
     }
 
+    .mov-detail-key svg {
+      width: 17px;
+      height: 17px;
+      stroke: var(--text);
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.82;
+    }
+
     .mov-detail-val {
-      color: var(--text);
-      font-weight: 600;
+      color: var(--text-muted);
+      font-weight: 500;
       text-align: right;
       word-break: break-word;
     }
@@ -2702,7 +2830,7 @@
       .currency-select {
         font-size: 16px !important;
       }
-      .container { padding: 12px 12px calc(86px + env(safe-area-inset-bottom)); }
+      .container { padding: calc(12px + env(safe-area-inset-top)) 12px calc(86px + env(safe-area-inset-bottom)); }
 
       .topbar {
         flex-wrap: nowrap;
@@ -3765,52 +3893,74 @@
     </button>
   </div>
 
-  <!-- Drawer / Hoja inferior de Detalle de Movimiento -->
+  <!-- Drawer / Hoja inferior de Detalle de Movimiento (estilo Kelo) -->
   <div id="movDetailOverlay" class="mov-sheet-overlay" role="dialog" aria-modal="true" aria-label="Detalle del movimiento">
     <div class="mov-sheet">
       <div class="sheet-handle"></div>
-      <div style="display:flex; justify-content:flex-end; margin-bottom:-6px;">
-        <button type="button" id="closeMovDetailBtn" class="btn-icon-delete" aria-label="Cerrar">✕</button>
+      <div class="mov-detail-topbar">
+        <button type="button" id="closeMovDetailBtn" class="mov-detail-glass-btn" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <button type="button" id="movDetailEditBtn" class="mov-detail-glass-btn" aria-label="Editar movimiento">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
       </div>
 
       <div class="mov-detail-hero">
         <div id="movDetailLogoWrap" class="mov-detail-logo-wrap"></div>
-        <div id="movDetailAmount" class="mov-detail-amount">$ 0</div>
-        <div id="movDetailTypePill" class="mov-detail-type-pill"></div>
+        <div id="movDetailPlace" class="mov-detail-place-title">—</div>
+        <div id="movDetailTypePill" class="mov-detail-type-pill">
+          <span class="pill-mini-dot"></span>
+          <span id="movDetailTypeText">Gasto</span>
+        </div>
       </div>
 
       <!-- Vista de lectura -->
       <div id="movDetailRead">
+        <div class="mov-detail-summary-card">
+          <div>
+            <div id="movDetailAmount" class="mov-detail-amount">$ 0</div>
+            <div id="movDetailAmountSub" class="mov-detail-amount-sub">Pago único</div>
+          </div>
+          <div class="mov-detail-date-col">
+            <div class="mov-detail-date-lbl">Fecha</div>
+            <div id="movDetailDateShort" class="mov-detail-date-short">—</div>
+          </div>
+        </div>
+
         <div class="mov-detail-list">
           <div class="mov-detail-row">
-            <span class="mov-detail-key">Lugar</span>
-            <span id="movDetailPlace" class="mov-detail-val">—</span>
-          </div>
-          <div class="mov-detail-row">
-            <span id="movDetailCatKey" class="mov-detail-key">Categoría</span>
+            <span class="mov-detail-key">
+              <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              <span id="movDetailCatKey">Categoría</span>
+            </span>
             <span id="movDetailCategory" class="mov-detail-val">—</span>
           </div>
           <div class="mov-detail-row">
-            <span class="mov-detail-key">Fecha</span>
-            <span id="movDetailDate" class="mov-detail-val">—</span>
-          </div>
-          <div class="mov-detail-row">
-            <span class="mov-detail-key">Método de pago</span>
+            <span class="mov-detail-key">
+              <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span>Método de pago</span>
+            </span>
             <span id="movDetailPayment" class="mov-detail-val">Disponible</span>
           </div>
+          <div class="mov-detail-row">
+            <span class="mov-detail-key">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2v4m8-4v4M3 10h18"/></svg>
+              <span>Fecha de pago</span>
+            </span>
+            <span id="movDetailDate" class="mov-detail-val">—</span>
+          </div>
           <div id="movDetailTitheRow" class="mov-detail-row" style="display:none;">
-            <span class="mov-detail-key">Diezmo</span>
+            <span class="mov-detail-key">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 15 15 9"/><circle cx="9.5" cy="9.5" r="0.8" fill="currentColor"/><circle cx="14.5" cy="14.5" r="0.8" fill="currentColor"/></svg>
+              <span>Diezmo</span>
+            </span>
             <span id="movDetailTithe" class="mov-detail-val">$ 0</span>
           </div>
         </div>
-
-        <div class="mov-detail-actions">
-          <button type="button" id="movDetailEditBtn" class="btn btn-primary" style="flex:1;">Editar</button>
-          <button type="button" id="movDetailDeleteBtn" class="btn btn-outline" style="color:var(--expense); border-color:var(--expense-bg);">Eliminar</button>
-        </div>
       </div>
 
-      <!-- Vista de edición -->
+      <!-- Vista de edición (se abre con el botón lápiz superior derecho) -->
       <form id="movDetailEditForm" style="display:none;">
         <div class="field">
           <label for="detAmountInput">Valor (COP)</label>
@@ -3858,6 +4008,7 @@
           <button type="submit" class="btn btn-primary" style="flex:1;">Guardar</button>
           <button type="button" id="movDetailCancelEditBtn" class="btn btn-outline">Cancelar</button>
         </div>
+        <button type="button" id="movDetailDeleteBtn" class="btn btn-ghost-danger" style="width:100%; margin-top:8px;">Eliminar movimiento</button>
       </form>
     </div>
   </div>
@@ -3966,6 +4117,8 @@
       else document.documentElement.removeAttribute('data-theme');
       const tm = document.getElementById('themeColorMeta');
       if (tm) tm.setAttribute('content', dark ? '#0b1120' : '#f8fafc');
+      const sb = document.getElementById('appleStatusBarMeta');
+      if (sb) sb.setAttribute('content', dark ? 'black-translucent' : 'default');
       try { localStorage.setItem('finanzas_theme', dark ? 'dark' : 'light'); } catch (e) {}
       const appLbl = document.getElementById('appearanceValueLabel');
       if (appLbl) appLbl.textContent = dark ? 'Oscuro' : 'Claro';
@@ -6530,6 +6683,15 @@
         ).join('');
       }
 
+      function formatDatePretty(dateStr, longMonth) {
+        const parts = String(dateStr || '').split('-');
+        if (parts.length !== 3) return dateStr || '—';
+        const d = parseInt(parts[2], 10);
+        const m = parseInt(parts[1], 10) - 1;
+        const mName = longMonth ? (MONTH_NAMES[m] || parts[1]) : (MONTH_SHORT[m] || parts[1]);
+        return (isNaN(d) ? parts[2] : String(d)) + ' ' + mName + ' ' + parts[0];
+      }
+
       function openMovementDetail(movId) {
         const m = state.data && state.data.movements.find((x) => x.id === movId);
         if (!m) return;
@@ -6539,7 +6701,7 @@
         const isLoan = m.type === 'Préstamo';
         const isReturn = m.type === 'Devolución';
         const amountCls = (isLoan || isReturn) ? 'val-loan' : (isInc ? 'val-income' : 'val-mov-expense');
-        const amountSign = (isInc || isReturn) ? '+' : '−';
+        const amountSign = (isInc || isReturn) ? '+' : '';
         const logoSrc = resolveLogoSrc(m.description, m.category, m.type);
 
         const logoWrap = document.getElementById('movDetailLogoWrap');
@@ -6550,15 +6712,22 @@
           logoWrap.innerHTML = `<span class="mov-detail-logo-fallback">${escapeHtml(initial)}</span>`;
         }
 
+        const placeTitle = m.description || m.category || m.type;
+        document.getElementById('movDetailPlace').textContent = placeTitle;
+
+        const pillEl = document.getElementById('movDetailTypePill');
+        pillEl.className = 'mov-detail-type-pill ' + (isInc ? 'is-income' : 'is-expense');
+        document.getElementById('movDetailTypeText').textContent = isReturn ? 'Cobro de préstamo' : m.type;
+
         const amtEl = document.getElementById('movDetailAmount');
         amtEl.className = 'mov-detail-amount ' + amountCls;
         amtEl.textContent = amountSign + formatCOP(m.amount);
 
-        document.getElementById('movDetailTypePill').textContent = isReturn ? 'Cobro de préstamo' : m.type;
-        document.getElementById('movDetailPlace').textContent = m.description || '—';
+        document.getElementById('movDetailAmountSub').textContent = isInc ? 'Ingreso' : (isLoan ? 'Préstamo' : (isReturn ? 'Cobro' : 'Pago único'));
+        document.getElementById('movDetailDateShort').textContent = formatDatePretty(m.date, false);
         document.getElementById('movDetailCatKey').textContent = (isLoan || isReturn) ? 'Persona' : 'Categoría';
         document.getElementById('movDetailCategory').textContent = m.category || '—';
-        document.getElementById('movDetailDate').textContent = m.date || '—';
+        document.getElementById('movDetailDate').textContent = formatDatePretty(m.date, true);
         document.getElementById('movDetailPayment').textContent = getMovPaymentMethod(m.id);
 
         const titheRow = document.getElementById('movDetailTitheRow');
@@ -6569,6 +6738,7 @@
           titheRow.style.display = 'none';
         }
 
+        document.getElementById('movDetailEditBtn').style.visibility = 'visible';
         document.getElementById('movDetailRead').style.display = 'block';
         document.getElementById('movDetailEditForm').style.display = 'none';
         document.getElementById('movDetailOverlay').classList.add('open');
@@ -6616,6 +6786,7 @@
           titheWrap.style.display = 'none';
         }
 
+        document.getElementById('movDetailEditBtn').style.visibility = 'hidden';
         document.getElementById('movDetailRead').style.display = 'none';
         document.getElementById('movDetailEditForm').style.display = 'block';
       }
@@ -6629,6 +6800,7 @@
       });
       document.getElementById('movDetailEditBtn').addEventListener('click', enterMovementDetailEdit);
       document.getElementById('movDetailCancelEditBtn').addEventListener('click', () => {
+        document.getElementById('movDetailEditBtn').style.visibility = 'visible';
         document.getElementById('movDetailEditForm').style.display = 'none';
         document.getElementById('movDetailRead').style.display = 'block';
       });
