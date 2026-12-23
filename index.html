@@ -654,6 +654,473 @@
       color: var(--text);
     }
 
+    /* Buscador y filtros estilo Lucia en Movimientos */
+    .mov-search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .mov-search-pill {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--nav-bg);
+      border: 1px solid var(--nav-border);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      box-shadow: var(--shadow);
+    }
+
+    .mov-search-pill svg {
+      width: 17px;
+      height: 17px;
+      stroke: var(--text-muted);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .mov-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 400;
+      outline: none;
+    }
+
+    .mov-search-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .mov-search-clear {
+      display: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mov-search-clear.show {
+      display: inline-flex;
+    }
+
+    .mov-filter-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--nav-border);
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+      transition: background 0.18s ease, color 0.18s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mov-filter-btn:active {
+      transform: scale(0.92);
+    }
+
+    .mov-filter-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: transparent;
+    }
+
+    .mov-filter-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+    }
+
+    .mov-filter-chips {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 1px 10px;
+    }
+
+    .mov-filter-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mov-filter-chips.open {
+      display: flex;
+      animation: expandReveal 0.18s ease;
+    }
+
+    .filter-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-chip.has-value {
+      background: var(--surface-soft);
+      border-color: var(--text-muted);
+    }
+
+    .filter-chip select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0 28px 0 13px;
+      height: 100%;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .filter-chip-icon {
+      position: absolute;
+      right: 10px;
+      pointer-events: none;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .filter-chip-icon svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .filter-chip.has-value .filter-chip-icon {
+      display: none;
+    }
+
+    .filter-chip-clear {
+      display: none;
+      position: absolute;
+      right: 5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .filter-chip.has-value .filter-chip-clear {
+      display: inline-flex;
+    }
+
+    .mov-summary-line {
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin: 2px 4px 10px;
+    }
+
+    .mov-summary-line strong {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Cuentas y tarjetas estilo Lucia */
+    .cards-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-detail-topbar {
+      display: grid;
+      grid-template-columns: 42px 1fr 42px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .card-detail-topbar .config-back-btn {
+      margin-bottom: 0;
+    }
+
+    .card-detail-title {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .credit-card-hero {
+      position: relative;
+      border-radius: 24px;
+      padding: 20px 22px 22px;
+      min-height: 196px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .credit-card-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.14), transparent 55%);
+      pointer-events: none;
+    }
+
+    .credit-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .credit-card-badge-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .credit-card-badge-icon svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .credit-card-type {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .credit-card-bottom {
+      position: relative;
+      z-index: 1;
+      margin-top: 26px;
+    }
+
+    .credit-card-label {
+      font-size: 0.86rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 2px;
+    }
+
+    .credit-card-amount {
+      font-size: clamp(2rem, 9vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .credit-card-sub {
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 4px;
+    }
+
+    .card-actions-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .card-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      padding: 4px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card-action-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 999px;
+      border: 1px solid var(--nav-border);
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      box-shadow: var(--nav-shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
+    }
+
+    .card-action-btn:active .card-action-circle {
+      transform: scale(0.9);
+    }
+
+    .card-action-circle svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .card-action-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .card-statement-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: var(--glass-card-bg);
+      border: 1px solid var(--glass-card-border);
+      box-shadow: var(--glass-card-shadow);
+    }
+
+    .card-statement-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-statement-sub {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card-statement-val {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .credit-card-mini {
+      cursor: pointer;
+      margin-bottom: 0;
+      min-height: 156px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .credit-card-mini:active {
+      transform: scale(0.98);
+    }
+
+    .card-color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card-swatch.active {
+      border-color: var(--primary);
+      transform: scale(1.12);
+    }
+
+    .card-inline-action-box {
+      margin-bottom: 16px;
+      animation: expandReveal 0.18s ease;
+    }
+
     .bottom-dock {
       display: block;
     }
@@ -2656,28 +3123,53 @@
 
     <!-- ==================== VISTA 2: MOVIMIENTOS ==================== -->
     <section id="view-movimientos" class="view">
+      <div class="mov-search-row">
+        <div class="mov-search-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+          <input id="filterSearch" type="text" class="mov-search-input" placeholder="Buscar" autocomplete="off" />
+          <button type="button" id="clearSearchBtn" class="mov-search-clear" aria-label="Limpiar búsqueda">✕</button>
+        </div>
+        <button type="button" id="movFilterToggleBtn" class="mov-filter-btn" aria-label="Mostrar filtros" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg>
+        </button>
+      </div>
+
+      <div id="movFilterChips" class="mov-filter-chips">
+        <div id="chipWrapDate" class="filter-chip">
+          <select id="filterDateChip" aria-label="Filtrar por fecha"></select>
+          <span class="filter-chip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </div>
+
+        <div id="chipWrapCat" class="filter-chip">
+          <select id="filterCategory" aria-label="Filtrar por categoría">
+            <option value="ALL">Categoría</option>
+          </select>
+          <span class="filter-chip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+          <button type="button" class="filter-chip-clear" data-clear-filter="category" aria-label="Quitar filtro de categoría">✕</button>
+        </div>
+
+        <div id="chipWrapType" class="filter-chip">
+          <select id="filterType" aria-label="Filtrar por tipo">
+            <option value="ALL">Tipo</option>
+            <option value="Gasto">Gasto</option>
+            <option value="Ingreso">Ingreso</option>
+            <option value="Préstamo">Préstamo</option>
+            <option value="Devolución">Cobro</option>
+          </select>
+          <span class="filter-chip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+          <button type="button" class="filter-chip-clear" data-clear-filter="type" aria-label="Quitar filtro de tipo">✕</button>
+        </div>
+      </div>
+
+      <div id="movCountSub" class="mov-summary-line">0 movimientos</div>
+
       <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Historial de Movimientos</div>
-            <div id="movCountSub" class="card-subtitle">0 registros en el periodo</div>
-          </div>
-        </div>
-
-        <div class="filter-bar">
-          <select id="filterType" class="field-input">
-            <option value="ALL">Todos los tipos</option>
-            <option value="Gasto">Solo Gastos</option>
-            <option value="Ingreso">Solo Ingresos</option>
-            <option value="Préstamo">Solo Préstamos</option>
-            <option value="Devolución">Solo Devoluciones</option>
-          </select>
-          <select id="filterCategory" class="field-input">
-            <option value="ALL">Todas las categorías</option>
-          </select>
-          <input id="filterSearch" type="text" class="field-input search-input" placeholder="Buscar..." />
-        </div>
-
         <div class="table-wrap">
           <table class="list-table">
             <thead>
@@ -2999,20 +3491,147 @@
         </div>
       </div>
 
-      <!-- Sub-vista: Cuentas y tarjetas (placeholder) -->
+      <!-- Sub-vista: Cuentas y tarjetas -->
       <div id="configAccounts" style="display:none;">
-        <div class="config-header">
-          <button type="button" class="config-back-btn" data-config-back="home" aria-label="Volver a Configuración">
-            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <h2 class="config-title">Cuentas y tarjetas</h2>
+        <!-- Lista de tarjetas y cuentas -->
+        <div id="cardsListPane">
+          <div class="config-header">
+            <div class="cards-header-row" style="margin-bottom:0;">
+              <button type="button" class="config-back-btn" style="margin-bottom:0;" data-config-back="home" aria-label="Volver a Configuración">
+                <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" id="openNewCardBtn" class="btn btn-primary btn-sm">+ Agregar</button>
+            </div>
+            <h2 class="config-title" style="margin-top:12px;">Cuentas y tarjetas</h2>
+          </div>
+
+          <div id="cardsListContainer" class="cards-stack"></div>
         </div>
 
-        <div class="coming-soon-card">
-          <div class="coming-soon-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <!-- Detalle visual de una tarjeta (estilo Lucia) -->
+        <div id="cardDetailPane" style="display:none;">
+          <div class="card-detail-topbar">
+            <button type="button" id="cardDetailBackBtn" class="config-back-btn" aria-label="Volver a Cuentas y tarjetas">
+              <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div id="cardDetailName" class="card-detail-title">Tarjeta</div>
+            <span></span>
           </div>
-          <div class="coming-soon-title">Disponible pronto</div>
+
+          <div id="cardDetailHero" class="credit-card-hero" style="background:#09090b;">
+            <div class="credit-card-top">
+              <span class="credit-card-badge-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+              <span id="cardDetailType" class="credit-card-type">Tarjeta de crédito</span>
+            </div>
+            <div class="credit-card-bottom">
+              <div id="cardDetailMainLabel" class="credit-card-label">Deuda</div>
+              <div id="cardDetailMainAmount" class="credit-card-amount">$ 0</div>
+              <div id="cardDetailSubAmount" class="credit-card-sub"></div>
+            </div>
+          </div>
+
+          <div class="card-actions-row">
+            <button type="button" id="cardActPayBtn" class="card-action-btn">
+              <span class="card-action-circle">
+                <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+              <span id="cardActPayLabel" class="card-action-label">Pagar</span>
+            </button>
+            <button type="button" id="cardActUpdateBtn" class="card-action-btn">
+              <span class="card-action-circle">
+                <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+              </span>
+              <span class="card-action-label">Actualizar</span>
+            </button>
+            <button type="button" id="cardActEditBtn" class="card-action-btn">
+              <span class="card-action-circle">
+                <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </span>
+              <span class="card-action-label">Editar</span>
+            </button>
+          </div>
+
+          <div id="cardInlineActionSlot"></div>
+
+          <div id="cardStatementBox" class="card-statement-box">
+            <div>
+              <div class="card-statement-title">Este extracto</div>
+              <div id="cardStatementDue" class="card-statement-sub">Vence día 1</div>
+            </div>
+            <div class="card-statement-val">
+              <span id="cardStatementAmount">≈ $ 0</span>
+              <svg viewBox="0 0 24 24" style="width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:2.1;"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario Agregar / Editar tarjeta -->
+        <div id="cardFormPane" style="display:none;">
+          <div class="config-header">
+            <button type="button" id="cardFormBackBtn" class="config-back-btn" aria-label="Volver">
+              <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <h2 id="cardFormHeading" class="config-title">Nueva tarjeta</h2>
+          </div>
+
+          <div class="card">
+            <form id="cardForm">
+              <input type="hidden" id="cardEditId" />
+
+              <div class="segmented" style="margin-bottom:14px;">
+                <button type="button" id="cardTypeCreditBtn" class="seg-btn active-savings">Tarjeta de crédito</button>
+                <button type="button" id="cardTypeDebitBtn" class="seg-btn">Cuenta / Débito</button>
+              </div>
+
+              <div class="field">
+                <label for="cardNameInput">Nombre</label>
+                <input id="cardNameInput" type="text" class="field-input" placeholder="Nombre" required />
+              </div>
+
+              <div class="field">
+                <label id="cardBalanceLabel" for="cardBalanceInput">Deuda actual (COP)</label>
+                <div class="amount-wrap">
+                  <span class="amount-prefix">$</span>
+                  <input id="cardBalanceInput" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" autocomplete="off" />
+                </div>
+              </div>
+
+              <div id="cardCreditFields">
+                <div class="field-row">
+                  <div class="field">
+                    <label for="cardLimitInput">Cupo total (COP)</label>
+                    <div class="amount-wrap">
+                      <span class="amount-prefix">$</span>
+                      <input id="cardLimitInput" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" autocomplete="off" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="cardDueDayInput">Día de pago</label>
+                    <input id="cardDueDayInput" type="number" min="1" max="31" value="15" class="field-input" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Color</label>
+                <div class="card-color-swatches" id="cardColorSwatches">
+                  <button type="button" class="card-swatch active" data-card-color="#09090b" style="background:#09090b;" aria-label="Negro"></button>
+                  <button type="button" class="card-swatch" data-card-color="#1e293b" style="background:#1e293b;" aria-label="Grafito"></button>
+                  <button type="button" class="card-swatch" data-card-color="#0f3d2e" style="background:#0f3d2e;" aria-label="Verde oscuro"></button>
+                  <button type="button" class="card-swatch" data-card-color="#1d3557" style="background:#1d3557;" aria-label="Azul marino"></button>
+                  <button type="button" class="card-swatch" data-card-color="#4c1d95" style="background:#4c1d95;" aria-label="Morado"></button>
+                  <button type="button" class="card-swatch" data-card-color="#7f1d1d" style="background:#7f1d1d;" aria-label="Vinotinto"></button>
+                  <button type="button" class="card-swatch" data-card-color="#92400e" style="background:#92400e;" aria-label="Dorado"></button>
+                  <input id="cardCustomColor" type="color" class="color-picker-input" value="#09090b" title="Otro color" aria-label="Otro color" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Guardar</button>
+              <button type="button" id="deleteCardBtn" class="btn btn-ghost-danger" style="width:100%; margin-top:8px; display:none;">Eliminar tarjeta</button>
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -3707,6 +4326,14 @@
         ).join('') +
           `<option value="ALL" ${d.activeMonthKey === 'ALL' ? 'selected' : ''}>Todo</option>`;
       }
+
+      const dateChip = document.getElementById('filterDateChip');
+      if (dateChip) {
+        dateChip.innerHTML = d.availableMonths.map((mk) =>
+          `<option value="${escapeHtml(mk)}" ${mk === d.activeMonthKey ? 'selected' : ''}>${escapeHtml(formatMonthHero(mk, curYear))}</option>`
+        ).join('') +
+          `<option value="ALL" ${d.activeMonthKey === 'ALL' ? 'selected' : ''}>Todo</option>`;
+      }
       document.body.classList.toggle('on-resumen', !state.inConfig && state.activeTab === 'resumen');
     }
 
@@ -3727,7 +4354,7 @@
       const allCats = Array.from(new Set([...cfg.expenseCategories, ...cfg.incomeCategories]));
       const filterCat = document.getElementById('filterCategory');
       const prevFilter = filterCat.value || 'ALL';
-      filterCat.innerHTML = '<option value="ALL">Todas las categorías</option>' +
+      filterCat.innerHTML = '<option value="ALL">Categoría</option>' +
         allCats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
       filterCat.value = prevFilter;
     }
@@ -4001,6 +4628,19 @@
       const catF = document.getElementById('filterCategory').value;
       const q = document.getElementById('filterSearch').value.trim().toLowerCase();
 
+      const wrapCat = document.getElementById('chipWrapCat');
+      const wrapType = document.getElementById('chipWrapType');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const filterBtn = document.getElementById('movFilterToggleBtn');
+      const filterChips = document.getElementById('movFilterChips');
+      if (wrapCat) wrapCat.classList.toggle('has-value', catF !== 'ALL');
+      if (wrapType) wrapType.classList.toggle('has-value', typeF !== 'ALL');
+      if (clearSearchBtn) clearSearchBtn.classList.toggle('show', q.length > 0);
+      if (filterBtn && filterChips) {
+        const hasActive = catF !== 'ALL' || typeF !== 'ALL';
+        filterBtn.classList.toggle('active', filterChips.classList.contains('open') || hasActive);
+      }
+
       const filtered = d.movements.filter((m) => {
         if (typeF !== 'ALL' && m.type !== typeF) return false;
         if (catF !== 'ALL' && m.category !== catF) return false;
@@ -4011,8 +4651,17 @@
         return true;
       });
 
-      document.getElementById('movCountSub').textContent =
-        filtered.length + ' registro(s) · ' + formatMonthLong(d.activeMonthKey);
+      const netSum = filtered.reduce((acc, m) => {
+        if (m.type === 'Ingreso' || m.type === 'Devolución') return acc + m.amount;
+        return acc - m.amount;
+      }, 0);
+      const countText = filtered.length === 1 ? '1 movimiento' : (filtered.length + ' movimientos');
+      const subEl = document.getElementById('movCountSub');
+      if (subEl) {
+        subEl.innerHTML = filtered.length > 0
+          ? `${escapeHtml(countText)} · <strong>${escapeHtml(formatSignedCOP(netSum))}</strong>`
+          : escapeHtml(countText);
+      }
 
       const tbody = document.getElementById('movementsTableBody');
       if (filtered.length === 0) {
@@ -4615,9 +5264,202 @@
       if (cats) cats.style.display = state.configSub === 'categories' ? 'block' : 'none';
       if (accs) accs.style.display = state.configSub === 'accounts' ? 'block' : 'none';
       if (state.configSub === 'categories') renderConfigCategories();
+      if (state.configSub === 'accounts') showCardsPane('list');
       if (window.innerWidth <= 640) {
         window.scrollTo(0, 0);
       }
+    }
+
+    /* ========================================================================
+     * CUENTAS Y TARJETAS (ESTILO LUCIA)
+     * ======================================================================== */
+    const CARDS_STORAGE_KEY = 'finanzas_cards_v1';
+    let activeCardId = '';
+    let cardFormType = 'credit';
+    let cardFormColor = '#09090b';
+
+    function loadCards() {
+      try {
+        const raw = localStorage.getItem(CARDS_STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCards(list) {
+      try {
+        localStorage.setItem(CARDS_STORAGE_KEY, JSON.stringify(list || []));
+      } catch (e) {}
+    }
+
+    function showCardsPane(pane) {
+      const listP = document.getElementById('cardsListPane');
+      const detP = document.getElementById('cardDetailPane');
+      const formP = document.getElementById('cardFormPane');
+      if (listP) listP.style.display = pane === 'list' ? 'block' : 'none';
+      if (detP) detP.style.display = pane === 'detail' ? 'block' : 'none';
+      if (formP) formP.style.display = pane === 'form' ? 'block' : 'none';
+      if (pane === 'list') renderCardsList();
+      if (window.innerWidth <= 640) window.scrollTo(0, 0);
+    }
+
+    function renderCardsList() {
+      const container = document.getElementById('cardsListContainer');
+      if (!container) return;
+      const cards = loadCards();
+      if (!cards.length) {
+        container.innerHTML = `
+          <div class="coming-soon-card">
+            <div class="coming-soon-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <div class="coming-soon-title" style="margin-bottom:14px;">Sin tarjetas ni cuentas</div>
+            <button type="button" class="btn btn-primary btn-sm" id="emptyAddCardBtn">+ Agregar tarjeta</button>
+          </div>
+        `;
+        const btn = document.getElementById('emptyAddCardBtn');
+        if (btn) btn.addEventListener('click', () => openCardForm(null));
+        return;
+      }
+
+      container.innerHTML = cards.map((c) => {
+        const isCredit = c.type === 'credit';
+        const avail = isCredit && c.limit > 0 ? Math.max(0, c.limit - c.balance) : 0;
+        const subText = isCredit && c.limit > 0 ? (formatCOP(avail) + ' disponible') : '';
+        return `
+          <div class="credit-card-hero credit-card-mini" style="background:${escapeHtml(c.color || '#09090b')};" data-open-card="${escapeHtml(c.id)}">
+            <div class="credit-card-top">
+              <span class="credit-card-badge-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+              <span class="credit-card-type">${escapeHtml(c.name)} · ${isCredit ? 'Tarjeta de crédito' : 'Cuenta'}</span>
+            </div>
+            <div class="credit-card-bottom">
+              <div class="credit-card-label">${isCredit ? 'Deuda' : 'Saldo'}</div>
+              <div class="credit-card-amount">${escapeHtml(formatCOP(c.balance))}</div>
+              ${subText ? `<div class="credit-card-sub">${escapeHtml(subText)}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCardDetail(id) {
+      const card = loadCards().find((c) => c.id === id);
+      if (!card) {
+        showCardsPane('list');
+        return;
+      }
+      activeCardId = id;
+      const isCredit = card.type === 'credit';
+      const avail = isCredit && card.limit > 0 ? Math.max(0, card.limit - card.balance) : 0;
+
+      document.getElementById('cardDetailName').textContent = card.name;
+      document.getElementById('cardDetailHero').style.background = card.color || '#09090b';
+      document.getElementById('cardDetailType').textContent = isCredit ? 'Tarjeta de crédito' : 'Cuenta / Débito';
+      document.getElementById('cardDetailMainLabel').textContent = isCredit ? 'Deuda' : 'Saldo';
+      document.getElementById('cardDetailMainAmount').textContent = formatCOP(card.balance);
+      document.getElementById('cardDetailSubAmount').textContent = (isCredit && card.limit > 0)
+        ? (formatCOP(avail) + ' disponible')
+        : '';
+      document.getElementById('cardActPayLabel').textContent = isCredit ? 'Pagar' : 'Sumar';
+
+      const stmtBox = document.getElementById('cardStatementBox');
+      if (stmtBox) {
+        stmtBox.style.display = isCredit ? 'flex' : 'none';
+        if (isCredit) {
+          document.getElementById('cardStatementDue').textContent = 'Vence día ' + (card.dueDay || 15);
+          document.getElementById('cardStatementAmount').textContent = '≈ ' + formatCOP(card.balance);
+        }
+      }
+      document.getElementById('cardInlineActionSlot').innerHTML = '';
+      showCardsPane('detail');
+    }
+
+    function setCardFormType(type) {
+      cardFormType = type === 'debit' ? 'debit' : 'credit';
+      const isCredit = cardFormType === 'credit';
+      document.getElementById('cardTypeCreditBtn').className = 'seg-btn ' + (isCredit ? 'active-savings' : '');
+      document.getElementById('cardTypeDebitBtn').className = 'seg-btn ' + (!isCredit ? 'active-income' : '');
+      document.getElementById('cardBalanceLabel').textContent = isCredit ? 'Deuda actual (COP)' : 'Saldo actual (COP)';
+      document.getElementById('cardCreditFields').style.display = isCredit ? 'block' : 'none';
+    }
+
+    function setCardFormColor(hex) {
+      cardFormColor = hex || '#09090b';
+      const customInp = document.getElementById('cardCustomColor');
+      if (customInp) customInp.value = cardFormColor;
+      document.querySelectorAll('#cardColorSwatches .card-swatch').forEach((s) => {
+        s.classList.toggle('active', s.dataset.cardColor.toLowerCase() === cardFormColor.toLowerCase());
+      });
+    }
+
+    function openCardForm(card) {
+      document.getElementById('cardEditId').value = card ? card.id : '';
+      document.getElementById('cardFormHeading').textContent = card ? 'Editar tarjeta' : 'Nueva tarjeta';
+      document.getElementById('cardNameInput').value = card ? card.name : '';
+      document.getElementById('cardBalanceInput').value = card && card.balance > 0 ? card.balance.toLocaleString('es-CO') : '';
+      document.getElementById('cardLimitInput').value = card && card.limit > 0 ? card.limit.toLocaleString('es-CO') : '';
+      document.getElementById('cardDueDayInput').value = card && card.dueDay ? card.dueDay : 15;
+      document.getElementById('deleteCardBtn').style.display = card ? 'inline-flex' : 'none';
+      setCardFormType(card ? card.type : 'credit');
+      setCardFormColor(card ? card.color : '#09090b');
+      showCardsPane('form');
+      setTimeout(() => document.getElementById('cardNameInput').focus(), 80);
+    }
+
+    function openCardInlineAction(mode) {
+      const card = loadCards().find((c) => c.id === activeCardId);
+      const slot = document.getElementById('cardInlineActionSlot');
+      if (!card || !slot) return;
+      const isPay = mode === 'pay';
+      const isCredit = card.type === 'credit';
+      const title = isPay
+        ? (isCredit ? 'Monto a pagar (COP)' : 'Monto a sumar (COP)')
+        : (isCredit ? 'Nueva deuda actual (COP)' : 'Nuevo saldo actual (COP)');
+
+      slot.innerHTML = `
+        <div class="card card-inline-action-box">
+          <form id="cardInlineForm">
+            <div class="field" style="margin-bottom:10px;">
+              <label>${escapeHtml(title)}</label>
+              <div class="amount-wrap">
+                <span class="amount-prefix">$</span>
+                <input id="cardInlineVal" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" autocomplete="off" required />
+              </div>
+            </div>
+            <div class="bucket-actions">
+              <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">Guardar</button>
+              <button type="button" class="btn btn-outline btn-sm" id="cardInlineCancelBtn">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      `;
+      const inp = document.getElementById('cardInlineVal');
+      attachAmountFormatter(inp);
+      if (!isPay && card.balance > 0) inp.value = card.balance.toLocaleString('es-CO');
+      inp.focus();
+
+      document.getElementById('cardInlineCancelBtn').addEventListener('click', () => {
+        slot.innerHTML = '';
+      });
+      document.getElementById('cardInlineForm').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const val = parseCOP(inp.value);
+        const list = loadCards();
+        const idx = list.findIndex((c) => c.id === activeCardId);
+        if (idx === -1) return;
+        if (isPay) {
+          list[idx].balance = isCredit ? Math.max(0, list[idx].balance - val) : (list[idx].balance + val);
+        } else {
+          list[idx].balance = Math.max(0, val);
+        }
+        saveCards(list);
+        openCardDetail(activeCardId);
+        showToast(isPay ? 'Pago registrado.' : 'Saldo actualizado.');
+      });
     }
 
     function openConfigView() {
@@ -5052,10 +5894,107 @@
         });
       });
 
-      // Filtros de movimientos
+      // Filtros de movimientos (buscador + botón filtrar + píldoras)
+      document.getElementById('movFilterToggleBtn').addEventListener('click', () => {
+        const chips = document.getElementById('movFilterChips');
+        const btn = document.getElementById('movFilterToggleBtn');
+        const willOpen = !chips.classList.contains('open');
+        chips.classList.toggle('open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        const hasActive = document.getElementById('filterCategory').value !== 'ALL' || document.getElementById('filterType').value !== 'ALL';
+        btn.classList.toggle('active', willOpen || hasActive);
+      });
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        document.getElementById('filterSearch').value = '';
+        renderMovementsView();
+      });
+      document.getElementById('filterDateChip').addEventListener('change', (e) => {
+        loadDashboard(e.target.value);
+      });
+      document.getElementById('movFilterChips').addEventListener('click', (e) => {
+        const clr = e.target.closest('[data-clear-filter]');
+        if (!clr) return;
+        e.stopPropagation();
+        if (clr.dataset.clearFilter === 'category') {
+          document.getElementById('filterCategory').value = 'ALL';
+        } else if (clr.dataset.clearFilter === 'type') {
+          document.getElementById('filterType').value = 'ALL';
+        }
+        renderMovementsView();
+      });
       document.getElementById('filterType').addEventListener('change', renderMovementsView);
       document.getElementById('filterCategory').addEventListener('change', renderMovementsView);
       document.getElementById('filterSearch').addEventListener('input', renderMovementsView);
+
+      // Eventos de Cuentas y tarjetas
+      attachAmountFormatter(document.getElementById('cardBalanceInput'));
+      attachAmountFormatter(document.getElementById('cardLimitInput'));
+
+      document.getElementById('openNewCardBtn').addEventListener('click', () => openCardForm(null));
+      document.getElementById('cardDetailBackBtn').addEventListener('click', () => showCardsPane('list'));
+      document.getElementById('cardFormBackBtn').addEventListener('click', () => {
+        const editId = document.getElementById('cardEditId').value;
+        if (editId) openCardDetail(editId);
+        else showCardsPane('list');
+      });
+      document.getElementById('cardTypeCreditBtn').addEventListener('click', () => setCardFormType('credit'));
+      document.getElementById('cardTypeDebitBtn').addEventListener('click', () => setCardFormType('debit'));
+      document.getElementById('cardColorSwatches').addEventListener('click', (e) => {
+        const sw = e.target.closest('[data-card-color]');
+        if (sw) setCardFormColor(sw.dataset.cardColor);
+      });
+      document.getElementById('cardCustomColor').addEventListener('input', (e) => setCardFormColor(e.target.value));
+
+      document.getElementById('cardsListContainer').addEventListener('click', (e) => {
+        const cardEl = e.target.closest('[data-open-card]');
+        if (cardEl) openCardDetail(cardEl.dataset.openCard);
+      });
+
+      document.getElementById('cardActPayBtn').addEventListener('click', () => openCardInlineAction('pay'));
+      document.getElementById('cardActUpdateBtn').addEventListener('click', () => openCardInlineAction('update'));
+      document.getElementById('cardActEditBtn').addEventListener('click', () => {
+        const card = loadCards().find((c) => c.id === activeCardId);
+        if (card) openCardForm(card);
+      });
+
+      document.getElementById('cardForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('cardNameInput').value.trim();
+        if (!name) return;
+        const editId = document.getElementById('cardEditId').value;
+        const balance = parseCOP(document.getElementById('cardBalanceInput').value);
+        const limit = cardFormType === 'credit' ? parseCOP(document.getElementById('cardLimitInput').value) : 0;
+        let dueDay = parseInt(document.getElementById('cardDueDayInput').value, 10) || 15;
+        if (dueDay < 1) dueDay = 1;
+        if (dueDay > 31) dueDay = 31;
+
+        const list = loadCards();
+        let targetId = editId;
+        if (editId) {
+          const idx = list.findIndex((c) => c.id === editId);
+          if (idx !== -1) {
+            list[idx] = { id: editId, name, type: cardFormType, balance, limit, dueDay, color: cardFormColor };
+          }
+        } else {
+          targetId = 'CARD-' + Date.now();
+          list.push({ id: targetId, name, type: cardFormType, balance, limit, dueDay, color: cardFormColor });
+        }
+        saveCards(list);
+        openCardDetail(targetId);
+        showToast(editId ? 'Tarjeta actualizada.' : 'Tarjeta agregada.');
+      });
+
+      document.getElementById('deleteCardBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const editId = document.getElementById('cardEditId').value;
+        if (!editId) return;
+        askInlineConfirm(e.currentTarget, () => {
+          const list = loadCards().filter((c) => c.id !== editId);
+          saveCards(list);
+          showCardsPane('list');
+          showToast('Tarjeta eliminada.');
+        });
+      });
 
       // Toggle Aporte / Retiro de Ahorro
       document.getElementById('btnSavDeposit').addEventListener('click', () => setSavingsType('Aporte'));
