@@ -267,14 +267,16 @@
       box-shadow: var(--nav-shadow);
       z-index: 105;
       opacity: 0;
+      visibility: hidden;
       transform: translateY(-6px) scale(0.95);
       transform-origin: top right;
       pointer-events: none;
-      transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: opacity 0.16s ease, visibility 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .more-menu-popover.open {
       opacity: 1;
+      visibility: visible;
       transform: translateY(0) scale(1);
       pointer-events: auto;
     }
@@ -1922,12 +1924,14 @@
       -webkit-backdrop-filter: blur(2px);
       z-index: 84;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
 
     .fab-backdrop.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -1939,10 +1943,12 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
+      visibility: hidden;
       pointer-events: none;
     }
 
     .fab-menu.open {
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -2011,12 +2017,14 @@
       justify-content: center;
       padding: 16px;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
 
     .mov-sheet-overlay.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -2913,13 +2921,15 @@
       backdrop-filter: blur(3.5px);
       -webkit-backdrop-filter: blur(3.5px);
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.18s ease;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
       touch-action: none;
     }
 
     .busy-overlay.show {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -3041,12 +3051,10 @@
     }
 
     @media (max-width: 640px) {
-      html {
-        touch-action: manipulation;
-        -webkit-text-size-adjust: 100%;
-      }
-      body {
-        overflow-x: clip;
+      html, body {
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
         touch-action: manipulation;
         -webkit-text-size-adjust: 100%;
       }
@@ -3058,14 +3066,39 @@
       .currency-select {
         font-size: 16px !important;
       }
-      .container { padding: calc(12px + env(safe-area-inset-top)) 12px calc(86px + env(safe-area-inset-bottom)); }
+      .container {
+        position: relative;
+        height: 100%;
+        height: 100dvh;
+        max-width: 100%;
+        padding: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .app-scroll {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        padding: 6px 12px calc(92px + env(safe-area-inset-bottom));
+      }
+      .container.in-config .app-scroll {
+        padding-top: calc(12px + env(safe-area-inset-top));
+      }
 
       .topbar {
+        flex-shrink: 0;
         flex-wrap: nowrap;
         align-items: center;
         justify-content: flex-end;
         gap: 10px;
-        margin-bottom: 8px;
+        margin-bottom: 0;
+        padding: calc(10px + env(safe-area-inset-top)) 12px 4px;
+        position: relative;
+        z-index: 40;
       }
       .topbar-controls {
         width: auto;
@@ -3085,13 +3118,13 @@
         display: none;
       }
 
-      /* Dock inferior estilo Lucia: sin transform en fixed para evitar bug de hit-test tras cerrar teclado iOS */
+      /* Dock inferior dentro del App Shell 100dvh (position: absolute, NUNCA desincroniza en iOS tras teclado) */
       .bottom-dock {
-        position: fixed;
+        position: absolute;
         top: auto;
         left: 14px;
         right: 14px;
-        bottom: calc(5px + env(safe-area-inset-bottom));
+        bottom: calc(6px + env(safe-area-inset-bottom));
         z-index: 100;
         display: flex;
         align-items: center;
@@ -3508,6 +3541,7 @@
       </div>
     </div>
 
+    <div id="appScroll" class="app-scroll">
     <!-- ==================== VISTA 1: RESUMEN ==================== -->
     <section id="view-resumen" class="view active">
       <div class="hero-balance">
@@ -4076,6 +4110,7 @@
         </div>
       </div>
     </section>
+    </div>
   </div>
 
   <!-- Menú desplegable hacia arriba del botón + (Ingreso / Gasto / Préstamo) -->
@@ -5964,7 +5999,8 @@
       if (state.configSub === 'categories') renderConfigCategories();
       if (state.configSub === 'accounts') showCardsPane('list');
       if (window.innerWidth <= 640) {
-        window.scrollTo(0, 0);
+        const sc = document.getElementById('appScroll');
+        if (sc) sc.scrollTop = 0;
       }
     }
 
@@ -6013,7 +6049,10 @@
       if (detP) detP.style.display = pane === 'detail' ? 'block' : 'none';
       if (formP) formP.style.display = pane === 'form' ? 'block' : 'none';
       if (pane === 'list') renderCardsList();
-      if (window.innerWidth <= 640) window.scrollTo(0, 0);
+      if (window.innerWidth <= 640) {
+        const sc = document.getElementById('appScroll');
+        if (sc) sc.scrollTop = 0;
+      }
     }
 
     function renderTitheCard() {
@@ -6578,7 +6617,10 @@
           const nextTab = btn.dataset.tab;
           if (state.inConfig) {
             closeConfigView(nextTab);
-            if (window.innerWidth <= 640) window.scrollTo(0, 0);
+            if (window.innerWidth <= 640) {
+              const sc = document.getElementById('appScroll');
+              if (sc) sc.scrollTop = 0;
+            }
             return;
           }
           if (nextTab === state.activeTab) return;
@@ -7669,47 +7711,26 @@
         loadDashboard('');
       });
 
-      // Recuperación del dock fijo en iOS tras cerrar el teclado virtual (evita bloqueo de hit-testing)
-      let kbFixTimer = null;
-      function recoverIosFixedDock() {
-        if (window.innerWidth > 640) return;
-        clearTimeout(kbFixTimer);
-        kbFixTimer = setTimeout(() => {
-          const active = document.activeElement;
-          const isEditing = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT');
-          if (isEditing) return;
-          const y = window.pageYOffset || document.documentElement.scrollTop || 0;
-          window.scrollTo(0, y > 0 ? y - 1 : 1);
-          requestAnimationFrame(() => {
-            window.scrollTo(0, y);
-            const dock = document.querySelector('.bottom-dock');
-            if (dock) {
-              dock.style.visibility = 'hidden';
-              void dock.offsetHeight;
-              dock.style.visibility = '';
-            }
-            updateTabSlider(true);
-          });
-        }, 120);
+      // Helper para volver al inicio del scroll (usa #appScroll en móvil)
+      function scrollAppTop() {
+        const sc = document.getElementById('appScroll');
+        if (sc && window.innerWidth <= 640) {
+          sc.scrollTop = 0;
+        } else {
+          window.scrollTo(0, 0);
+        }
       }
 
+      // Al cerrar teclado en iOS, asegurar que la ventana raíz nunca quede desplazada
       document.addEventListener('focusout', (e) => {
         const t = e.target;
-        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) {
-          recoverIosFixedDock();
+        if (window.innerWidth <= 640 && t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) {
+          setTimeout(() => {
+            window.scrollTo(0, 0);
+            updateTabSlider(true);
+          }, 80);
         }
       });
-
-      if (window.visualViewport) {
-        let lastVvHeight = window.visualViewport.height;
-        window.visualViewport.addEventListener('resize', () => {
-          const curH = window.visualViewport.height;
-          if (curH > lastVvHeight + 60) {
-            recoverIosFixedDock();
-          }
-          lastVvHeight = curH;
-        });
-      }
 
       // Carga inicial
       if (!isAppsScriptEnv() && !sessionPin) {
