@@ -3051,9 +3051,17 @@
     }
 
     @media (max-width: 640px) {
-      html, body {
+      html {
         height: 100%;
-        height: 100dvh;
+        overflow: hidden;
+        touch-action: manipulation;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
         overflow: hidden;
         touch-action: manipulation;
         -webkit-text-size-adjust: 100%;
@@ -3068,8 +3076,8 @@
       }
       .container {
         position: relative;
+        width: 100%;
         height: 100%;
-        height: 100dvh;
         max-width: 100%;
         padding: 0;
         overflow: hidden;
@@ -3077,19 +3085,21 @@
         flex-direction: column;
       }
       .app-scroll {
+        order: 2;
         flex: 1 1 auto;
         min-height: 0;
         overflow-y: auto;
         overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior-y: contain;
-        padding: 6px 12px calc(92px + env(safe-area-inset-bottom));
+        padding: 6px 12px 18px;
       }
       .container.in-config .app-scroll {
         padding-top: calc(12px + env(safe-area-inset-top));
       }
 
       .topbar {
+        order: 1;
         flex-shrink: 0;
         flex-wrap: nowrap;
         align-items: center;
@@ -3118,17 +3128,17 @@
         display: none;
       }
 
-      /* Dock inferior dentro del App Shell 100dvh (position: absolute, NUNCA desincroniza en iOS tras teclado) */
+      /* Dock inferior en flujo flex normal (order: 3, SIN position:fixed ni position:absolute -> inmune a bugs de iOS) */
       .bottom-dock {
-        position: absolute;
-        top: auto;
-        left: 14px;
-        right: 14px;
-        bottom: calc(6px + env(safe-area-inset-bottom));
+        order: 3;
+        flex-shrink: 0;
+        position: relative;
         z-index: 100;
+        padding: 6px 14px calc(6px + env(safe-area-inset-bottom));
         display: flex;
         align-items: center;
         gap: 10px;
+        background: transparent;
         touch-action: manipulation;
         -webkit-user-select: none;
         user-select: none;
@@ -6646,7 +6656,8 @@
             }
           });
           if (window.innerWidth <= 640) {
-            window.scrollTo(0, 0);
+            const sc = document.getElementById('appScroll');
+            if (sc) sc.scrollTop = 0;
           }
           setTimeout(() => {
             if (state.activeTab === 'resumen') {
@@ -7719,6 +7730,17 @@
         } else {
           window.scrollTo(0, 0);
         }
+      }
+
+      // Al tocar el dock inferior, cerrar teclado activo de inmediato y mantener viewport bloqueado
+      const dockEl = document.querySelector('.bottom-dock');
+      if (dockEl) {
+        dockEl.addEventListener('touchstart', () => {
+          const ae = document.activeElement;
+          if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) {
+            ae.blur();
+          }
+        }, { passive: true });
       }
 
       // Al cerrar teclado en iOS, asegurar que la ventana raíz nunca quede desplazada
