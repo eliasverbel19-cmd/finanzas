@@ -3072,7 +3072,7 @@
         display: none;
       }
 
-      /* Dock inferior estilo Lucia: más abajo, cápsula Liquid Glass (4 íconos) a la izquierda + botón circular + a la derecha */
+      /* Dock inferior estilo Lucia: sin transform en fixed para evitar bug de hit-test tras cerrar teclado iOS */
       .bottom-dock {
         position: fixed;
         top: auto;
@@ -3083,9 +3083,9 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        transform: translate3d(0, 0, 0);
-        -webkit-transform: translate3d(0, 0, 0);
-        isolation: isolate;
+        touch-action: manipulation;
+        -webkit-user-select: none;
+        user-select: none;
       }
       .tabs {
         position: relative;
@@ -7343,6 +7343,48 @@
         document.getElementById('pinError').textContent = '';
         loadDashboard('');
       });
+
+      // Recuperación del dock fijo en iOS tras cerrar el teclado virtual (evita bloqueo de hit-testing)
+      let kbFixTimer = null;
+      function recoverIosFixedDock() {
+        if (window.innerWidth > 640) return;
+        clearTimeout(kbFixTimer);
+        kbFixTimer = setTimeout(() => {
+          const active = document.activeElement;
+          const isEditing = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT');
+          if (isEditing) return;
+          const y = window.pageYOffset || document.documentElement.scrollTop || 0;
+          window.scrollTo(0, y > 0 ? y - 1 : 1);
+          requestAnimationFrame(() => {
+            window.scrollTo(0, y);
+            const dock = document.querySelector('.bottom-dock');
+            if (dock) {
+              dock.style.visibility = 'hidden';
+              void dock.offsetHeight;
+              dock.style.visibility = '';
+            }
+            updateTabSlider(true);
+          });
+        }, 120);
+      }
+
+      document.addEventListener('focusout', (e) => {
+        const t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) {
+          recoverIosFixedDock();
+        }
+      });
+
+      if (window.visualViewport) {
+        let lastVvHeight = window.visualViewport.height;
+        window.visualViewport.addEventListener('resize', () => {
+          const curH = window.visualViewport.height;
+          if (curH > lastVvHeight + 60) {
+            recoverIosFixedDock();
+          }
+          lastVvHeight = curH;
+        });
+      }
 
       // Carga inicial
       if (!isAppsScriptEnv() && !sessionPin) {
