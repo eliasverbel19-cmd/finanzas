@@ -4002,7 +4002,16 @@
                 <input id="cardNameInput" type="text" class="field-input" placeholder="Nombre" required />
               </div>
 
-              <div class="field">
+              <div id="cardDebitFields" style="display:none;">
+                <div class="field">
+                  <label for="cardLinkedSavingsSelect">Vincular a ahorro (opcional)</label>
+                  <select id="cardLinkedSavingsSelect" class="field-input">
+                    <option value="">Ninguno (saldo independiente)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="cardBalanceFieldWrap" class="field">
                 <label id="cardBalanceLabel" for="cardBalanceInput">Deuda actual (COP)</label>
                 <div class="amount-wrap">
                   <span class="amount-prefix">$</span>
@@ -6072,9 +6081,9 @@
         const isCredit = c.type === 'credit';
         const totalLim = isCredit ? ((c.limit || 0) + (c.backup || 0)) : 0;
         const avail = isCredit && totalLim > 0 ? Math.max(0, totalLim - c.balance) : 0;
-        const subText = isCredit && totalLim > 0
-          ? (formatCOP(avail) + ' disponible' + ((c.backup || 0) > 0 ? (' · Respaldo ' + formatCOP(c.backup)) : ''))
-          : '';
+        const subText = isCredit
+          ? (totalLim > 0 ? (formatCOP(avail) + ' disponible' + ((c.backup || 0) > 0 ? (' · Respaldo ' + formatCOP(c.backup)) : '')) : '')
+          : (c.linkedSavings ? ('Ahorro: ' + c.linkedSavings) : '');
         return `
           <div class="credit-card-hero credit-card-mini" style="background:${escapeHtml(c.color || '#09090b')};" data-open-card="${escapeHtml(c.id)}">
             <div class="credit-card-top">
@@ -6109,10 +6118,11 @@
       document.getElementById('cardDetailType').textContent = isCredit ? 'Tarjeta de crédito' : 'Cuenta / Débito';
       document.getElementById('cardDetailMainLabel').textContent = isCredit ? 'Deuda' : 'Saldo';
       document.getElementById('cardDetailMainAmount').textContent = formatCOP(card.balance);
-      document.getElementById('cardDetailSubAmount').textContent = (isCredit && totalLim > 0)
-        ? (formatCOP(avail) + ' disponible' + ((card.backup || 0) > 0 ? (' · Respaldo ' + formatCOP(card.backup)) : ''))
-        : '';
+      document.getElementById('cardDetailSubAmount').textContent = isCredit
+        ? (totalLim > 0 ? (formatCOP(avail) + ' disponible' + ((card.backup || 0) > 0 ? (' · Respaldo ' + formatCOP(card.backup)) : '')) : '')
+        : (card.linkedSavings ? ('Vinculada a ahorro: ' + card.linkedSavings) : '');
       document.getElementById('cardActPayLabel').textContent = isCredit ? 'Pagar' : 'Sumar';
+      document.getElementById('cardActPayBtn').style.display = (!isCredit && card.linkedSavings) ? 'none' : 'flex';
 
       const stmtBox = document.getElementById('cardStatementBox');
       if (stmtBox) {
@@ -6126,6 +6136,14 @@
       showCardsPane('detail');
     }
 
+    function syncCardLinkedSavingsUI() {
+      const isCredit = cardFormType === 'credit';
+      const linkedSel = document.getElementById('cardLinkedSavingsSelect');
+      const isLinked = !isCredit && linkedSel && Boolean(linkedSel.value);
+      const balWrap = document.getElementById('cardBalanceFieldWrap');
+      if (balWrap) balWrap.style.display = isLinked ? 'none' : 'block';
+    }
+
     function setCardFormType(type) {
       cardFormType = type === 'debit' ? 'debit' : 'credit';
       const isCredit = cardFormType === 'credit';
@@ -6133,6 +6151,9 @@
       document.getElementById('cardTypeDebitBtn').className = 'seg-btn ' + (!isCredit ? 'active-income' : '');
       document.getElementById('cardBalanceLabel').textContent = isCredit ? 'Deuda actual (COP)' : 'Saldo actual (COP)';
       document.getElementById('cardCreditFields').style.display = isCredit ? 'block' : 'none';
+      const debFields = document.getElementById('cardDebitFields');
+      if (debFields) debFields.style.display = isCredit ? 'none' : 'block';
+      syncCardLinkedSavingsUI();
     }
 
     function setCardFormColor(hex) {
@@ -6152,6 +6173,13 @@
       document.getElementById('cardLimitInput').value = card && card.limit > 0 ? card.limit.toLocaleString('es-CO') : '';
       document.getElementById('cardBackupInput').value = card && card.backup > 0 ? card.backup.toLocaleString('es-CO') : '';
       document.getElementById('cardDueDayInput').value = card && card.dueDay ? card.dueDay : 15;
+      const savAccs = (state.data && state.data.config && state.data.config.savingsAccounts) || [];
+      const linkedSel = document.getElementById('cardLinkedSavingsSelect');
+      if (linkedSel) {
+        linkedSel.innerHTML = '<option value="">Ninguno (saldo independiente)</option>' +
+          savAccs.map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+        linkedSel.value = (card && card.linkedSavings) ? card.linkedSavings : '';
+      }
       document.getElementById('deleteCardBtn').style.display = card ? 'inline-flex' : 'none';
       setCardFormType(card ? card.type : 'credit');
       setCardFormColor(card ? card.color : '#09090b');
@@ -6709,6 +6737,7 @@
       });
       document.getElementById('cardTypeCreditBtn').addEventListener('click', () => setCardFormType('credit'));
       document.getElementById('cardTypeDebitBtn').addEventListener('click', () => setCardFormType('debit'));
+      document.getElementById('cardLinkedSavingsSelect').addEventListener('change', syncCardLinkedSavingsUI);
       document.getElementById('cardColorSwatches').addEventListener('click', (e) => {
         const sw = e.target.closest('[data-card-color]');
         if (sw) setCardFormColor(sw.dataset.cardColor);
@@ -6735,11 +6764,14 @@
         const balance = parseCOP(document.getElementById('cardBalanceInput').value);
         const limit = cardFormType === 'credit' ? parseCOP(document.getElementById('cardLimitInput').value) : 0;
         const backup = cardFormType === 'credit' ? parseCOP(document.getElementById('cardBackupInput').value) : 0;
+        const linkedSavings = cardFormType === 'debit' && document.getElementById('cardLinkedSavingsSelect')
+          ? document.getElementById('cardLinkedSavingsSelect').value
+          : '';
         let dueDay = parseInt(document.getElementById('cardDueDayInput').value, 10) || 15;
         if (dueDay < 1) dueDay = 1;
         if (dueDay > 31) dueDay = 31;
 
-        const payload = { id: editId, name, type: cardFormType, balance, limit, backup, dueDay, color: cardFormColor };
+        const payload = { id: editId, name, type: cardFormType, balance, limit, backup, linkedSavings, dueDay, color: cardFormColor };
         runServer('saveAccount', [payload, state.selectedMonth], (data) => {
           applyDashboardData(data);
           const saved = (data.accounts || []).find((a) => editId ? a.id === editId : a.name.toLowerCase() === name.toLowerCase());
