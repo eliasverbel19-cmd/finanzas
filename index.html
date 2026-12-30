@@ -6230,11 +6230,15 @@
         ? (isCredit ? 'Monto a pagar (COP)' : 'Monto a sumar (COP)')
         : (isCredit ? 'Nueva deuda actual (COP)' : 'Nuevo saldo actual (COP)');
       const debitAccs = loadCards().filter((a) => a.type === 'debit' && a.id !== card.id);
+      const cardBackup = isCredit ? (card.backup || 0) : 0;
+      const backupInfoHtml = (isPay && isCredit && cardBackup > 0)
+        ? '<div id="cardPayBreakdown" style="font-size:0.8rem; color:var(--text-muted); margin:-4px 0 10px;"></div>'
+        : '';
       const fromAccHtml = (isPay && isCredit && debitAccs.length > 0) ? `
-        <div class="field" style="margin-bottom:10px;">
+        <div id="cardPayFromAccWrap" class="field" style="margin-bottom:10px;">
           <label for="cardPayFromAcc">Desde cuenta</label>
           <select id="cardPayFromAcc" class="field-input">
-            <option value="">Sin descontar cuenta</option>
+            <option value="">Disponible</option>
             ${debitAccs.map((a) => `<option value="${escapeHtml(a.name)}">${escapeHtml(a.name)}</option>`).join('')}
           </select>
         </div>
@@ -6250,6 +6254,7 @@
                 <input id="cardInlineVal" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" autocomplete="off" required />
               </div>
             </div>
+            ${backupInfoHtml}
             ${fromAccHtml}
             <div class="bucket-actions">
               <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">Guardar</button>
@@ -6262,6 +6267,21 @@
       attachAmountFormatter(inp);
       if (!isPay && card.balance > 0) inp.value = card.balance.toLocaleString('es-CO');
       if (isPay && isCredit && card.balance > 0) inp.value = card.balance.toLocaleString('es-CO');
+
+      const syncPayBreakdown = () => {
+        const bd = document.getElementById('cardPayBreakdown');
+        if (!bd) return;
+        const amt = parseCOP(inp.value);
+        const usedBk = Math.min(cardBackup, amt);
+        const rest = Math.max(0, amt - usedBk);
+        bd.textContent = 'Respaldo: ' + formatCOP(usedBk) + ' · Resto: ' + formatCOP(rest);
+        const accWrap = document.getElementById('cardPayFromAccWrap');
+        if (accWrap) accWrap.style.display = rest > 0 ? 'block' : 'none';
+      };
+      if (isPay && isCredit && cardBackup > 0) {
+        syncPayBreakdown();
+        inp.addEventListener('input', syncPayBreakdown);
+      }
       inp.focus();
 
       document.getElementById('cardInlineCancelBtn').addEventListener('click', () => {
