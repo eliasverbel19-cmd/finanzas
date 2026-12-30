@@ -150,11 +150,169 @@
     /* Header */
     .topbar {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
-      justify-content: flex-end;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 12px;
+    }
+
+    .topbar-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .topbar-title:empty {
+      display: none;
+    }
+
+    .topbar-month-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--nav-border);
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: var(--nav-shadow);
+      padding-right: 10px;
+    }
+
+    .topbar-month-pill .control-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      border-radius: 999px;
+      padding: 0 22px 0 13px;
+      height: 100%;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .topbar-month-pill .hero-month-chevron {
+      right: 10px;
+    }
+
+    /* Bento Grid para Ahorro */
+    .sav-bento-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .sav-bento-bar {
+      display: flex;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-soft);
+      gap: 2px;
+      margin-bottom: 14px;
+    }
+
+    .sav-bento-seg {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .sav-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-flow: dense;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .bento-tile {
+      position: relative;
+      border-radius: 22px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+      min-height: 158px;
+    }
+
+    .bento-tile.bento-wide {
+      grid-column: span 2;
+      min-height: 168px;
+      padding: 18px 20px;
+    }
+
+    .bento-tile.bento-tall {
+      min-height: 190px;
+    }
+
+    .bento-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bento-pct {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .bento-val {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .bento-tile.bento-wide .bento-val {
+      font-size: 1.85rem;
+    }
+
+    .bento-yield {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .bento-yield.pos { color: var(--income); }
+    .bento-yield.neg { color: var(--expense); }
+
+    .bento-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .bento-actions .btn {
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      min-height: 32px;
+      border-radius: 10px;
     }
 
     .brand h1 {
@@ -3103,24 +3261,30 @@
         flex-shrink: 0;
         flex-wrap: nowrap;
         align-items: center;
-        justify-content: flex-end;
-        gap: 10px;
+        justify-content: space-between;
+        gap: 8px;
         margin-bottom: 0;
         padding: calc(10px + env(safe-area-inset-top)) 12px 4px;
         position: relative;
         z-index: 40;
       }
+      .topbar-title {
+        font-size: 1.12rem;
+      }
       .topbar-controls {
         width: auto;
         flex-shrink: 0;
+        margin-left: auto;
       }
-      .topbar-controls .control-select {
-        flex: 0 0 auto;
-        width: auto;
-        padding: 7px 10px;
-        font-weight: 800;
+      .topbar-month-pill {
+        height: 40px;
       }
-      body.on-resumen #monthSelect {
+      .topbar-month-pill .control-select {
+        font-size: 14px !important;
+        padding: 0 22px 0 11px;
+        font-weight: 700;
+      }
+      body.on-resumen #topbarMonthWrap {
         display: none;
       }
 
@@ -3488,11 +3652,20 @@
   <div id="appContainer" class="container">
     <!-- Top Header -->
     <header class="topbar">
+      <div id="topbarTitle" class="topbar-title"></div>
       <div class="topbar-controls">
         <button type="button" id="desktopAddBtn" class="btn btn-primary btn-sm desktop-add-btn">+ Nuevo</button>
-        <select id="monthSelect" class="control-select" aria-label="Filtrar por mes"></select>
+        <div id="topbarMonthWrap" class="topbar-month-pill">
+          <select id="monthSelect" class="control-select" aria-label="Filtrar por mes"></select>
+          <span class="hero-month-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m8 9 4-4 4 4"/><path d="m16 15-4 4-4-4"/></svg>
+          </span>
+        </div>
         <div class="more-menu-wrap">
           <div class="top-glass-pill">
+            <button type="button" id="topbarPlusBtn" class="top-glass-btn" title="Agregar" aria-label="Agregar" style="display:none;">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
             <button type="button" id="refreshBtn" class="top-glass-btn" title="Actualizar" aria-label="Actualizar datos">
               <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
             </button>
@@ -3731,145 +3904,16 @@
         </div>
       </div>
 
-      <!-- Savings Distribution -->
-      <div class="card" style="margin-bottom: 16px;">
-        <div class="card-header">
-          <div>
-            <div class="card-title">¿Cómo está dividido tu ahorro?</div>
-            <div id="savDistSub" class="card-subtitle"></div>
-          </div>
-        </div>
-        <div class="chart-split">
-          <div class="chart-box"><canvas id="savingsDonutChart"></canvas></div>
-          <div id="savingsBreakdownList" class="breakdown-list"></div>
-        </div>
-        <div id="savingsBucketCards" class="bucket-grid"></div>
+      <!-- Bento Grid de Cuentas de Ahorro -->
+      <div class="sav-bento-bar-wrap">
+        <span class="card-subtitle" id="savDistSub"></span>
       </div>
-
-      <!-- Savings History -->
-      <div class="card" style="margin-bottom: 16px;">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Movimientos de Ahorro</div>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table class="list-table">
-            <thead>
-              <tr>
-                <th>Fecha</th>
-                <th>Cuenta</th>
-                <th>Tipo</th>
-                <th>Nota</th>
-                <th style="text-align:right;">Monto</th>
-                <th style="width:1%; white-space:nowrap;"></th>
-              </tr>
-            </thead>
-            <tbody id="savingsTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Préstamos por cobrar -->
-      <div class="card" style="margin-bottom: 16px;">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Préstamos por cobrar</div>
-          </div>
-          <span id="loansTotalBadge" class="badge badge-loan" style="font-size:0.9rem; padding:6px 12px;">$ 0</span>
-        </div>
-
-        <div id="loanBalanceCards" class="loan-cards-grid"></div>
-
-        <div class="table-wrap">
-          <table class="list-table">
-            <thead>
-              <tr>
-                <th>Fecha</th>
-                <th>Persona</th>
-                <th>Tipo</th>
-                <th>Nota</th>
-                <th style="text-align:right;">Monto</th>
-                <th style="width:1%; white-space:nowrap;"></th>
-              </tr>
-            </thead>
-            <tbody id="loansTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Savings Movement Form (al final, sin título y con crear cuenta abajo) -->
-      <div class="card">
-        <form id="savingsForm">
-          <div class="segmented">
-            <button type="button" class="seg-btn active-savings" id="btnSavDeposit">Meter a Ahorro</button>
-            <button type="button" class="seg-btn" id="btnSavWithdraw">Retirar a Disponible</button>
-          </div>
-
-          <div class="field">
-            <label for="savingsAccountSelect">Cuenta o destino</label>
-            <select id="savingsAccountSelect" class="field-input"></select>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="savAmount">Monto enviado (COP)</label>
-              <div class="amount-wrap">
-                <span class="amount-prefix">$</span>
-                <input id="savAmount" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" required autocomplete="off" />
-              </div>
-            </div>
-            <div class="field">
-              <label for="savDate">Fecha</label>
-              <input id="savDate" type="date" class="field-input" required />
-            </div>
-          </div>
-
-          <div id="savUsdField" class="field" style="display:none;">
-            <label for="savAmountUSD">Equivalente en dólares (USD)</label>
-            <div class="amount-wrap">
-              <span class="usd-prefix">US$</span>
-              <input id="savAmountUSD" type="text" inputmode="decimal" class="field-input usd-input" placeholder="0.00" autocomplete="off" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="savNote">Nota (opcional)</label>
-            <input id="savNote" type="text" class="field-input" placeholder="Nota" />
-          </div>
-
-          <button id="savSubmitBtn" type="submit" class="btn btn-savings" style="width:100%;">
-            Guardar Aporte a Ahorro
-          </button>
-        </form>
-
-        <div class="sav-create-wrap">
-          <div class="field" style="margin-bottom:0;">
-            <label for="newSavingsAccountInput">Nueva cuenta</label>
-            <div class="inline-add" style="margin-top:0;">
-              <input id="newSavingsAccountInput" type="text" class="field-input" placeholder="Nueva cuenta" style="padding:7px 10px; font-size:0.84rem;" />
-              <select id="newSavingsAccountCurrency" class="currency-select" title="Moneda de la cuenta" aria-label="Moneda de la cuenta">
-                <option value="COP">COP</option>
-                <option value="USD">USD</option>
-              </select>
-              <input id="newSavingsAccountColor" type="color" class="color-picker-input" value="#4f46e5" title="Color de la cuenta" aria-label="Color de la cuenta" />
-              <button type="button" id="addSavingsAccountBtn" class="btn btn-outline btn-sm">+ Crear</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div id="savBentoBar" class="sav-bento-bar"></div>
+      <div id="savingsBucketCards" class="sav-bento-grid"></div>
     </section>
 
     <!-- ==================== VISTA 4: SUSCRIPCIONES Y MÁS ==================== -->
     <section id="view-fijos" class="view">
-      <div class="subs-header">
-        <span></span>
-        <h2 class="subs-title">Suscripciones y más</h2>
-        <button type="button" id="openNewFixedBtn" class="mov-detail-glass-btn" aria-label="Nueva suscripción">
-          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
-      </div>
-
       <div class="subs-swipe-hint">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><circle cx="12" cy="8.5" r="0.6" fill="currentColor" stroke="none"/></svg>
         <span>Desliza a la izquierda para editar o eliminar</span>
@@ -3915,6 +3959,19 @@
               <span>Cuentas y tarjetas</span>
             </span>
             <span class="settings-row-right">
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </button>
+
+          <button type="button" id="openConfigLoansBtn" class="settings-row">
+            <span class="settings-row-left">
+              <span class="settings-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 16V4m0 0L3.5 7.5M7 4l3.5 3.5"/><path d="M17 8v12m0 0 3.5-3.5M17 20l-3.5-3.5"/></svg>
+              </span>
+              <span>Préstamos</span>
+            </span>
+            <span class="settings-row-right">
+              <span id="configLoansValueLabel"></span>
               <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
             </span>
           </button>
@@ -4119,7 +4176,109 @@
           </div>
         </div>
       </div>
+
+      <!-- Sub-vista: Préstamos -->
+      <div id="configLoans" style="display:none;">
+        <div class="config-header">
+          <button type="button" class="config-back-btn" data-config-back="home" aria-label="Volver a Configuración">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <h2 class="config-title">Préstamos</h2>
+            <span id="loansTotalBadge" class="badge badge-loan" style="font-size:0.9rem; padding:6px 12px;">$ 0</span>
+          </div>
+        </div>
+
+        <div id="loanBalanceCards" class="loan-cards-grid"></div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="list-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Persona</th>
+                  <th>Tipo</th>
+                  <th>Nota</th>
+                  <th style="text-align:right;">Monto</th>
+                  <th style="width:1%; white-space:nowrap;"></th>
+                </tr>
+              </thead>
+              <tbody id="loansTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
+    </div>
+  </div>
+
+  <!-- Drawer / Hoja inferior de Ahorro (Meter / Retirar + Nueva cuenta) -->
+  <div id="savingsSheetOverlay" class="mov-sheet-overlay" role="dialog" aria-modal="true" aria-label="Mover dinero de ahorro">
+    <div class="mov-sheet">
+      <div class="sheet-handle"></div>
+      <div class="card-header" style="margin-bottom:12px;">
+        <div class="card-title">Ahorro</div>
+        <button type="button" id="closeSavingsSheetBtn" class="btn-icon-delete" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="savingsForm">
+        <div class="segmented">
+          <button type="button" class="seg-btn active-savings" id="btnSavDeposit">Meter a Ahorro</button>
+          <button type="button" class="seg-btn" id="btnSavWithdraw">Retirar a Disponible</button>
+        </div>
+
+        <div class="field">
+          <label for="savingsAccountSelect">Cuenta o destino</label>
+          <select id="savingsAccountSelect" class="field-input"></select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="savAmount">Monto enviado (COP)</label>
+            <div class="amount-wrap">
+              <span class="amount-prefix">$</span>
+              <input id="savAmount" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" required autocomplete="off" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="savDate">Fecha</label>
+            <input id="savDate" type="date" class="field-input" required />
+          </div>
+        </div>
+
+        <div id="savUsdField" class="field" style="display:none;">
+          <label for="savAmountUSD">Equivalente en dólares (USD)</label>
+          <div class="amount-wrap">
+            <span class="usd-prefix">US$</span>
+            <input id="savAmountUSD" type="text" inputmode="decimal" class="field-input usd-input" placeholder="0.00" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="savNote">Nota (opcional)</label>
+          <input id="savNote" type="text" class="field-input" placeholder="Nota" />
+        </div>
+
+        <button id="savSubmitBtn" type="submit" class="btn btn-savings" style="width:100%;">
+          Guardar Aporte a Ahorro
+        </button>
+      </form>
+
+      <div class="sav-create-wrap">
+        <div class="field" style="margin-bottom:0;">
+          <label for="newSavingsAccountInput">Nueva cuenta</label>
+          <div class="inline-add" style="margin-top:0;">
+            <input id="newSavingsAccountInput" type="text" class="field-input" placeholder="Nueva cuenta" style="padding:7px 10px; font-size:0.84rem;" />
+            <select id="newSavingsAccountCurrency" class="currency-select" title="Moneda de la cuenta" aria-label="Moneda de la cuenta">
+              <option value="COP">COP</option>
+              <option value="USD">USD</option>
+            </select>
+            <input id="newSavingsAccountColor" type="color" class="color-picker-input" value="#4f46e5" title="Color de la cuenta" aria-label="Color de la cuenta" />
+            <button type="button" id="addSavingsAccountBtn" class="btn btn-outline btn-sm">+ Crear</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -4978,6 +5137,43 @@
       return (currentYear && parts[0] !== currentYear) ? (name + ' ' + parts[0].slice(-2)) : name;
     }
 
+    function syncTopbarForTab() {
+      const titleEl = document.getElementById('topbarTitle');
+      const plusBtn = document.getElementById('topbarPlusBtn');
+      const titles = {
+        resumen: '',
+        movimientos: 'Movimientos',
+        ahorro: 'Ahorro',
+        fijos: 'Suscripciones y más'
+      };
+      if (titleEl) titleEl.textContent = titles[state.activeTab] || '';
+      if (plusBtn) {
+        const showPlus = state.activeTab === 'ahorro' || state.activeTab === 'fijos';
+        plusBtn.style.display = showPlus ? 'inline-flex' : 'none';
+        plusBtn.title = state.activeTab === 'ahorro' ? 'Mover ahorro' : 'Nueva suscripción';
+      }
+      document.body.classList.toggle('on-resumen', !state.inConfig && state.activeTab === 'resumen');
+    }
+
+    function openSavingsSheet(accName, type) {
+      if (accName) {
+        state.selectedSavingsAccount = accName;
+        renderSavingsAccountPills();
+      }
+      if (type) setSavingsType(type);
+      const ov = document.getElementById('savingsSheetOverlay');
+      if (ov) ov.classList.add('open');
+      setTimeout(() => {
+        const amt = document.getElementById('savAmount');
+        if (amt) amt.focus();
+      }, 100);
+    }
+
+    function closeSavingsSheet() {
+      const ov = document.getElementById('savingsSheetOverlay');
+      if (ov) ov.classList.remove('open');
+    }
+
     function renderHeaderAndMonthSelect() {
       const d = state.data;
       if (!d) return;
@@ -4985,7 +5181,7 @@
       const curYear = String(d.currentMonthKey || '').slice(0, 4);
       const sel = document.getElementById('monthSelect');
       const optionsHtml = d.availableMonths.map((mk) =>
-        `<option value="${escapeHtml(mk)}" ${mk === d.activeMonthKey ? 'selected' : ''}>${escapeHtml(isMobile ? formatMonthShort(mk) : formatMonthLong(mk))}</option>`
+        `<option value="${escapeHtml(mk)}" ${mk === d.activeMonthKey ? 'selected' : ''}>${escapeHtml(isMobile ? formatMonthHero(mk, curYear) : formatMonthLong(mk))}</option>`
       ).join('') +
         `<option value="ALL" ${d.activeMonthKey === 'ALL' ? 'selected' : ''}>${isMobile ? 'Todo' : 'Todo el historial'}</option>`;
       sel.innerHTML = optionsHtml;
@@ -5005,7 +5201,7 @@
         ).join('') +
           `<option value="ALL" ${d.activeMonthKey === 'ALL' ? 'selected' : ''}>Todo</option>`;
       }
-      document.body.classList.toggle('on-resumen', !state.inConfig && state.activeTab === 'resumen');
+      syncTopbarForTab();
     }
 
     function renderSelectOptions() {
@@ -5547,20 +5743,17 @@
       document.getElementById('savDistSub').textContent = trm > 0 ? 'TRM: ' + formatCOP(trm) : '';
 
       const positiveBuckets = d.savingsBuckets.filter((b) => (b.currentValueCOP || b.balance) > 0);
-      const breakdownItems = positiveBuckets.map((b) => ({
-        account: b.account,
-        color: b.color,
-        balance: b.currentValueCOP,
-        displayValue: b.currency === 'USD'
-          ? (b.needsUsdInit ? 'Ingresar USD' : formatUSD(b.balanceUSD))
-          : formatCOP(b.currentValueCOP),
-        percent: b.percent
-      }));
-      renderBreakdownList('savingsBreakdownList', breakdownItems, SAVINGS_COLORS, 'Sin saldo en ahorro.', 'Ahorro');
-      renderSavingsDonutChart(positiveBuckets);
+      const bentoBar = document.getElementById('savBentoBar');
+      if (bentoBar) {
+        bentoBar.innerHTML = positiveBuckets.map((b, idx) => {
+          const col = displayColorForTheme(b.color || getSavingsAccountColor(b.account, idx));
+          return `<div class="sav-bento-seg" style="width:${Math.max(2, Number(b.percent || 0))}%; background:${col};" title="${escapeHtml(b.account)} ${Number(b.percent || 0).toFixed(1)}%"></div>`;
+        }).join('');
+      }
 
-      // Tarjetas por cuenta (USD muestra dólares; COP muestra pesos; rendimiento en COP)
+      // Bento Grid de cuentas (cuadros de distintos tamaños según peso/orden)
       const cardsEl = document.getElementById('savingsBucketCards');
+      const totalB = d.savingsBuckets.length;
       cardsEl.innerHTML = d.savingsBuckets.map((b, idx) => {
         const rawCol = b.color || getSavingsAccountColor(b.account, idx);
         const col = displayColorForTheme(rawCol);
@@ -5569,93 +5762,49 @@
           ? (b.needsUsdInit ? 'Ingresar USD' : formatUSD(b.balanceUSD))
           : formatCOP(b.currentValueCOP);
 
+        // Patrón Bento: 1ª cuenta protagonista (ancho completo), siguientes en pares y última ancha si queda impar
+        const isWide = idx === 0 || (idx === totalB - 1 && (totalB - 1) % 2 === 1);
+        const tileCls = isWide ? 'bento-tile bento-wide' : 'bento-tile';
+        const tintBg = `linear-gradient(145deg, ${hexToRgba(rawCol, isDarkMode() ? 0.16 : 0.08)}, var(--surface) 62%)`;
+
         let yieldHtml = '';
         if (!isUsd || !b.needsUsdInit) {
           const y = b.yieldCOP || 0;
           const yCls = y > 0 ? 'pos' : (y < 0 ? 'neg' : '');
           const yLabel = y < 0 ? 'Pérdida' : 'Rendimiento';
-          yieldHtml = `<div class="bucket-yield ${yCls}">${yLabel}: ${formatSignedCOP(y)}</div>`;
+          yieldHtml = `<div class="bento-yield ${yCls}">${yLabel}: ${formatSignedCOP(y)}</div>`;
         }
 
         return `
-        <div class="bucket-card" style="border-top: 3px solid ${col};">
-          <div class="bucket-top">
+        <div class="${tileCls}" style="background:${tintBg}; border-color:${hexToRgba(rawCol, isDarkMode() ? 0.35 : 0.22)};">
+          <div class="bento-top">
             <span class="bucket-name-wrap">
               <input type="color" class="bucket-color-dot" value="${escapeHtml(rawCol)}" data-color-acc="${escapeHtml(b.account)}" title="Cambiar color de ${escapeHtml(b.account)}" aria-label="Cambiar color" />
               <span class="bucket-name">${escapeHtml(b.account)}</span>
               ${isUsd ? '<span class="bucket-cur-tag">USD</span>' : ''}
             </span>
-            <span class="badge" style="background:${hexToRgba(col, 0.14)}; color:${col};">${Number(b.percent || 0).toFixed(1)}%</span>
+            <span class="bento-pct" style="background:${hexToRgba(col, 0.16)}; color:${col};">${Number(b.percent || 0).toFixed(1)}%</span>
           </div>
-          <div class="bucket-val" style="color:${col};">${escapeHtml(mainVal)}</div>
-          ${yieldHtml}
-          <div class="bucket-actions">
-            <button type="button" class="btn btn-outline btn-sm" style="flex:1;" data-action="quick-sav-deposit" data-acc="${escapeHtml(b.account)}">+ Aportar</button>
-            <button type="button" class="btn btn-outline btn-sm" style="flex:1;" data-action="quick-sav-withdraw" data-acc="${escapeHtml(b.account)}">− Retirar</button>
+          <div>
+            <div class="bento-val" style="color:${col};">${escapeHtml(mainVal)}</div>
+            ${yieldHtml}
+          </div>
+          <div class="bento-actions">
+            <button type="button" class="btn btn-outline btn-sm" style="flex:1;" data-action="quick-sav-deposit" data-acc="${escapeHtml(b.account)}">+</button>
+            <button type="button" class="btn btn-outline btn-sm" style="flex:1;" data-action="quick-sav-withdraw" data-acc="${escapeHtml(b.account)}">−</button>
           </div>
           <div class="bucket-balance-slot">
             <button type="button" class="btn ${b.needsUsdInit ? 'btn-primary' : 'btn-outline'} btn-sm" style="width:100%;" data-action="update-sav-balance" data-acc="${escapeHtml(b.account)}">
-              ${b.needsUsdInit ? 'Ingresar saldo (USD)' : 'Actualizar saldo'}
+              ${b.needsUsdInit ? 'Ingresar USD' : 'Actualizar'}
             </button>
           </div>
         </div>
       `;
       }).join('');
 
-      // Tabla de historial de ahorro
-      const tbody = document.getElementById('savingsTableBody');
-      if (!d.savingsMovements.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Sin movimientos en este periodo.</td></tr>';
-      } else {
-        tbody.innerHTML = d.savingsMovements.map((s) => {
-          const isDep = s.type === 'Aporte';
-          const isRet = s.type === 'Retiro';
-          const isYield = s.type === 'Rendimiento';
-          const isUsdInit = s.type === 'Saldo USD';
-
-          const isNegativeYield = isYield && (s.amount < 0 || s.amountUSD < 0);
-          const badgeCls = isDep
-            ? 'badge-savings'
-            : (isRet ? 'badge-warning' : (isUsdInit ? 'badge-loan' : (isNegativeYield ? 'badge-expense' : 'badge-income')));
-          const typeLabel = isNegativeYield ? 'Pérdida' : s.type;
-
-          let amtHtml = '';
-          let amtCls = '';
-          if (isDep || isRet) {
-            const sign = isDep ? '+' : '−';
-            amtCls = isDep ? 'val-savings' : 'val-expense';
-            amtHtml = sign + formatCOP(s.amount);
-            if (s.amountUSD > 0) {
-              amtHtml += ' <span style="font-size:0.76rem; opacity:0.8;">(' + sign + formatUSD(s.amountUSD) + ')</span>';
-            }
-          } else if (s.amountUSD !== 0 || isUsdInit) {
-            const pos = s.amountUSD >= 0;
-            amtCls = isUsdInit ? 'val-loan' : (pos ? 'val-income' : 'val-expense');
-            amtHtml = (pos && !isUsdInit ? '+' : '') + formatUSD(s.amountUSD);
-          } else {
-            const pos = s.amount >= 0;
-            amtCls = pos ? 'val-income' : 'val-expense';
-            amtHtml = formatSignedCOP(s.amount);
-          }
-
-          return `
-            <tr>
-              <td>${escapeHtml(s.date)}</td>
-              <td><strong>${escapeHtml(s.account)}</strong></td>
-              <td><span class="badge ${badgeCls}">${escapeHtml(typeLabel)}</span></td>
-              <td>${escapeHtml(s.note || '—')}</td>
-              <td style="text-align:right; font-weight:700;" class="${amtCls}">
-                ${amtHtml}
-              </td>
-              <td style="text-align:right; white-space:nowrap;">
-                <button class="btn-icon-delete" data-action="delete-sav" data-id="${escapeHtml(s.id)}" title="ELIMINAR" aria-label="Eliminar">✕</button>
-              </td>
-            </tr>
-          `;
-        }).join('');
-      }
-
-      // Sección de Préstamos por cobrar (abajo en la pestaña Ahorro)
+      // Sección de Préstamos por cobrar (ahora dentro de Configuración -> Préstamos)
+      const cfgLoansLbl = document.getElementById('configLoansValueLabel');
+      if (cfgLoansLbl) cfgLoansLbl.textContent = totalLoans > 0 ? formatCOP(totalLoans) : '';
       document.getElementById('loansTotalBadge').textContent = formatCOP(totalLoans);
       const loanCardsEl = document.getElementById('loanBalanceCards');
       const loanBalances = d.loanBalances || [];
@@ -6003,9 +6152,11 @@
       const home = document.getElementById('configHome');
       const cats = document.getElementById('configCategories');
       const accs = document.getElementById('configAccounts');
+      const loans = document.getElementById('configLoans');
       if (home) home.style.display = state.configSub === 'home' ? 'block' : 'none';
       if (cats) cats.style.display = state.configSub === 'categories' ? 'block' : 'none';
       if (accs) accs.style.display = state.configSub === 'accounts' ? 'block' : 'none';
+      if (loans) loans.style.display = state.configSub === 'loans' ? 'block' : 'none';
       if (state.configSub === 'categories') renderConfigCategories();
       if (state.configSub === 'accounts') showCardsPane('list');
       if (window.innerWidth <= 640) {
@@ -6388,7 +6539,7 @@
       state.activeTab = dest;
       const appCont = document.getElementById('appContainer');
       if (appCont) appCont.classList.remove('in-config');
-      document.body.classList.toggle('on-resumen', dest === 'resumen');
+      syncTopbarForTab();
 
       document.querySelectorAll('.tab-btn').forEach((b) => {
         b.classList.toggle('active', b.dataset.tab === dest);
@@ -6503,6 +6654,15 @@
 
       document.getElementById('privacyToggleBtn').addEventListener('click', togglePrivacyMode);
 
+      document.getElementById('topbarPlusBtn').addEventListener('click', () => {
+        if (state.activeTab === 'ahorro') openSavingsSheet();
+        else if (state.activeTab === 'fijos') openFixedSheet(null);
+      });
+      document.getElementById('closeSavingsSheetBtn').addEventListener('click', closeSavingsSheet);
+      document.getElementById('savingsSheetOverlay').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeSavingsSheet();
+      });
+
       document.getElementById('refreshBtn').addEventListener('click', () => {
         const btn = document.getElementById('refreshBtn');
         btn.classList.remove('spinning');
@@ -6542,6 +6702,10 @@
 
       document.getElementById('openConfigAccountsBtn').addEventListener('click', () => {
         showConfigSub('accounts');
+      });
+
+      document.getElementById('openConfigLoansBtn').addEventListener('click', () => {
+        showConfigSub('loans');
       });
 
       document.getElementById('toggleAppearanceRow').addEventListener('click', () => {
@@ -6638,7 +6802,7 @@
           const newIdx = TAB_ORDER.indexOf(nextTab);
           const slideCls = newIdx > oldIdx ? 'slide-from-right' : 'slide-from-left';
           state.activeTab = nextTab;
-          document.body.classList.toggle('on-resumen', state.activeTab === 'resumen');
+          syncTopbarForTab();
 
           document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
           updateTabSlider(false);
@@ -7122,6 +7286,7 @@
           document.getElementById('savAmount').value = '';
           document.getElementById('savAmountUSD').value = '';
           document.getElementById('savNote').value = '';
+          closeSavingsSheet();
           applyDashboardData(data);
           showToast(payload.type === 'Aporte' ? 'Aporte guardado en ' + payload.account + '.' : 'Retiro registrado desde ' + payload.account + '.');
         });
@@ -7153,7 +7318,6 @@
         });
       });
 
-      document.getElementById('openNewFixedBtn').addEventListener('click', () => openFixedSheet(null));
       document.getElementById('closeFixedSheetBtn').addEventListener('click', closeFixedSheet);
       document.getElementById('fixedSheetOverlay').addEventListener('click', (e) => {
         if (e.target === e.currentTarget) closeFixedSheet();
@@ -7409,6 +7573,7 @@
           closeMovementSheet();
           closeMovementDetail();
           closeFixedSheet();
+          closeSavingsSheet();
         }
       });
 
@@ -7680,12 +7845,7 @@
           const slot = btn.closest('.bucket-balance-slot');
           openInlineBalanceEditor(slot, acc);
         } else if (action === 'quick-sav-deposit' || action === 'quick-sav-withdraw') {
-          state.selectedSavingsAccount = btn.dataset.acc;
-          setSavingsType(action === 'quick-sav-deposit' ? 'Aporte' : 'Retiro');
-          renderSavingsAccountPills();
-          const savForm = document.getElementById('savingsForm');
-          if (savForm) savForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          document.getElementById('savAmount').focus();
+          openSavingsSheet(btn.dataset.acc, action === 'quick-sav-deposit' ? 'Aporte' : 'Retiro');
         } else if (action === 'pay-fixed') {
           const mk = state.data.fixedMonthKey;
           runServer('payFixedPayment', [id, mk, state.selectedMonth], (data) => {
