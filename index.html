@@ -3619,6 +3619,16 @@
           </span>
           <button type="button" class="filter-chip-clear" data-clear-filter="type" aria-label="Quitar filtro de tipo">✕</button>
         </div>
+
+        <div id="chipWrapAcc" class="filter-chip" style="display:none;">
+          <select id="filterAccount" aria-label="Filtrar por cuenta o tarjeta">
+            <option value="ALL">Cuenta</option>
+          </select>
+          <span class="filter-chip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+          <button type="button" class="filter-chip-clear" data-clear-filter="account" aria-label="Quitar filtro de cuenta">✕</button>
+        </div>
       </div>
 
       <div id="movCountSub" class="mov-summary-line">0 movimientos</div>
@@ -3906,6 +3916,7 @@
             <h2 class="config-title" style="margin-top:12px;">Cuentas y tarjetas</h2>
           </div>
 
+          <div id="titheCardContainer" style="margin-bottom:14px;"></div>
           <div id="cardsListContainer" class="cards-stack"></div>
         </div>
 
@@ -4282,9 +4293,17 @@
           </div>
         </div>
 
-        <div class="field">
-          <label for="movDate">Fecha</label>
-          <input id="movDate" type="date" class="field-input" required />
+        <div class="field-row">
+          <div class="field">
+            <label for="movDate">Fecha</label>
+            <input id="movDate" type="date" class="field-input" required />
+          </div>
+          <div class="field">
+            <label for="movAccount">Método de pago</label>
+            <select id="movAccount" class="field-input">
+              <option value="">Disponible</option>
+            </select>
+          </div>
         </div>
 
         <div class="field">
@@ -4864,6 +4883,13 @@
       renderSavingsView();
       renderFixedView();
       renderConfigCategories();
+      if (state.inConfig && state.configSub === 'accounts') {
+        if (document.getElementById('cardDetailPane').style.display === 'block' && activeCardId) {
+          openCardDetail(activeCardId);
+        } else {
+          renderCardsList();
+        }
+      }
     }
 
     /* ========================================================================
@@ -4928,6 +4954,26 @@
       filterCat.innerHTML = '<option value="ALL">Categoría</option>' +
         allCats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
       filterCat.value = prevFilter;
+
+      // Opciones de Método de pago (Cuentas y tarjetas desde Google Sheets)
+      const accs = (state.data && state.data.accounts) || [];
+      const movAccSel = document.getElementById('movAccount');
+      if (movAccSel) {
+        const prevAcc = movAccSel.value || '';
+        movAccSel.innerHTML = '<option value="">Disponible</option>' +
+          accs.map((a) => `<option value="${escapeHtml(a.name)}">${escapeHtml(a.name)}</option>`).join('');
+        movAccSel.value = accs.some((a) => a.name === prevAcc) ? prevAcc : '';
+      }
+
+      const filterAcc = document.getElementById('filterAccount');
+      const wrapAcc = document.getElementById('chipWrapAcc');
+      if (filterAcc && wrapAcc) {
+        const prevFA = filterAcc.value || 'ALL';
+        wrapAcc.style.display = accs.length > 0 ? 'inline-flex' : 'none';
+        filterAcc.innerHTML = '<option value="ALL">Cuenta</option>' +
+          accs.map((a) => `<option value="${escapeHtml(a.name)}">${escapeHtml(a.name)}</option>`).join('');
+        filterAcc.value = accs.some((a) => a.name === prevFA) ? prevFA : 'ALL';
+      }
     }
 
     function renderCategoryPills() {
@@ -5197,26 +5243,31 @@
       const d = state.data;
       const typeF = document.getElementById('filterType').value;
       const catF = document.getElementById('filterCategory').value;
+      const accEl = document.getElementById('filterAccount');
+      const accF = accEl ? accEl.value : 'ALL';
       const q = document.getElementById('filterSearch').value.trim().toLowerCase();
 
       const wrapCat = document.getElementById('chipWrapCat');
       const wrapType = document.getElementById('chipWrapType');
+      const wrapAcc = document.getElementById('chipWrapAcc');
       const clearSearchBtn = document.getElementById('clearSearchBtn');
       const filterBtn = document.getElementById('movFilterToggleBtn');
       const filterChips = document.getElementById('movFilterChips');
       if (wrapCat) wrapCat.classList.toggle('has-value', catF !== 'ALL');
       if (wrapType) wrapType.classList.toggle('has-value', typeF !== 'ALL');
+      if (wrapAcc) wrapAcc.classList.toggle('has-value', accF !== 'ALL');
       if (clearSearchBtn) clearSearchBtn.classList.toggle('show', q.length > 0);
       if (filterBtn && filterChips) {
-        const hasActive = catF !== 'ALL' || typeF !== 'ALL';
+        const hasActive = catF !== 'ALL' || typeF !== 'ALL' || accF !== 'ALL';
         filterBtn.classList.toggle('active', filterChips.classList.contains('open') || hasActive);
       }
 
       const filtered = d.movements.filter((m) => {
         if (typeF !== 'ALL' && m.type !== typeF) return false;
         if (catF !== 'ALL' && m.category !== catF) return false;
+        if (accF !== 'ALL' && String(m.account || '').toLowerCase() !== accF.toLowerCase()) return false;
         if (q) {
-          const hay = (m.description + ' ' + m.category).toLowerCase();
+          const hay = (m.description + ' ' + m.category + ' ' + (m.account || '')).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -5889,27 +5940,14 @@
     }
 
     /* ========================================================================
-     * CUENTAS Y TARJETAS (ESTILO LUCIA)
+     * CUENTAS, TARJETAS Y DIEZMO (SINCRONIZADO CON GOOGLE SHEETS)
      * ======================================================================== */
-    const CARDS_STORAGE_KEY = 'finanzas_cards_v1';
     let activeCardId = '';
     let cardFormType = 'credit';
     let cardFormColor = '#09090b';
 
     function loadCards() {
-      try {
-        const raw = localStorage.getItem(CARDS_STORAGE_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveCards(list) {
-      try {
-        localStorage.setItem(CARDS_STORAGE_KEY, JSON.stringify(list || []));
-      } catch (e) {}
+      return (state.data && Array.isArray(state.data.accounts)) ? state.data.accounts : [];
     }
 
     function showCardsPane(pane) {
@@ -5923,7 +5961,88 @@
       if (window.innerWidth <= 640) window.scrollTo(0, 0);
     }
 
+    function renderTitheCard() {
+      const wrap = document.getElementById('titheCardContainer');
+      if (!wrap || !state.data) return;
+      const pending = (state.data.allTimeSummary && state.data.allTimeSummary.tithePending) || 0;
+      wrap.innerHTML = `
+        <div class="card" style="padding:16px 18px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+            <div>
+              <div class="kpi-label" style="margin-bottom:2px;">Diezmo</div>
+              <div class="kpi-value val-tithe" style="margin-bottom:0; font-size:1.5rem;">${escapeHtml(formatCOP(pending))}</div>
+            </div>
+            <div style="display:flex; gap:7px;">
+              <button type="button" class="btn btn-primary btn-sm" id="titheDeliverBtn">Entregar</button>
+              <button type="button" class="btn btn-outline btn-sm" id="titheAdjustBtn">Actualizar</button>
+            </div>
+          </div>
+          <div id="titheInlineSlot"></div>
+        </div>
+      `;
+      document.getElementById('titheDeliverBtn').addEventListener('click', () => openTitheInline('deliver'));
+      document.getElementById('titheAdjustBtn').addEventListener('click', () => openTitheInline('adjust'));
+    }
+
+    function openTitheInline(mode) {
+      const slot = document.getElementById('titheInlineSlot');
+      if (!slot || !state.data) return;
+      const pending = (state.data.allTimeSummary && state.data.allTimeSummary.tithePending) || 0;
+      const isDeliver = mode === 'deliver';
+      const debitAccs = loadCards().filter((a) => a.type === 'debit');
+      const accSelectHtml = isDeliver && debitAccs.length > 0 ? `
+        <div class="field" style="margin-bottom:10px;">
+          <label for="titheFromAcc">Desde cuenta</label>
+          <select id="titheFromAcc" class="field-input">
+            <option value="">Sin descontar cuenta</option>
+            ${debitAccs.map((a) => `<option value="${escapeHtml(a.name)}">${escapeHtml(a.name)}</option>`).join('')}
+          </select>
+        </div>
+      ` : '';
+
+      slot.innerHTML = `
+        <form id="titheInlineForm" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+          <div class="field" style="margin-bottom:10px;">
+            <label>${isDeliver ? 'Monto a entregar (COP)' : 'Saldo actual de diezmo (COP)'}</label>
+            <div class="amount-wrap">
+              <span class="amount-prefix">$</span>
+              <input id="titheInlineVal" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" autocomplete="off" required />
+            </div>
+          </div>
+          ${accSelectHtml}
+          <div class="bucket-actions">
+            <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">Guardar</button>
+            <button type="button" class="btn btn-outline btn-sm" id="titheInlineCancel">Cancelar</button>
+          </div>
+        </form>
+      `;
+      const inp = document.getElementById('titheInlineVal');
+      attachAmountFormatter(inp);
+      if (pending > 0) inp.value = pending.toLocaleString('es-CO');
+      inp.focus();
+
+      document.getElementById('titheInlineCancel').addEventListener('click', () => { slot.innerHTML = ''; });
+      document.getElementById('titheInlineForm').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const val = parseCOP(inp.value);
+        if (isDeliver) {
+          if (val <= 0) { showToast('Ingresa un monto mayor a $ 0.', true); return; }
+          const fromAcc = document.getElementById('titheFromAcc') ? document.getElementById('titheFromAcc').value : '';
+          runServer('deliverTithe', [val, fromAcc, state.selectedMonth], (data) => {
+            applyDashboardData(data);
+            showToast('Diezmo entregado.');
+          });
+        } else {
+          runServer('updateTithePending', [val, state.selectedMonth], (data) => {
+            applyDashboardData(data);
+            showToast('Diezmo actualizado.');
+          });
+        }
+      });
+    }
+
     function renderCardsList() {
+      renderTitheCard();
       const container = document.getElementById('cardsListContainer');
       if (!container) return;
       const cards = loadCards();
@@ -6037,6 +6156,16 @@
       const title = isPay
         ? (isCredit ? 'Monto a pagar (COP)' : 'Monto a sumar (COP)')
         : (isCredit ? 'Nueva deuda actual (COP)' : 'Nuevo saldo actual (COP)');
+      const debitAccs = loadCards().filter((a) => a.type === 'debit' && a.id !== card.id);
+      const fromAccHtml = (isPay && isCredit && debitAccs.length > 0) ? `
+        <div class="field" style="margin-bottom:10px;">
+          <label for="cardPayFromAcc">Desde cuenta</label>
+          <select id="cardPayFromAcc" class="field-input">
+            <option value="">Sin descontar cuenta</option>
+            ${debitAccs.map((a) => `<option value="${escapeHtml(a.name)}">${escapeHtml(a.name)}</option>`).join('')}
+          </select>
+        </div>
+      ` : '';
 
       slot.innerHTML = `
         <div class="card card-inline-action-box">
@@ -6048,6 +6177,7 @@
                 <input id="cardInlineVal" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" autocomplete="off" required />
               </div>
             </div>
+            ${fromAccHtml}
             <div class="bucket-actions">
               <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">Guardar</button>
               <button type="button" class="btn btn-outline btn-sm" id="cardInlineCancelBtn">Cancelar</button>
@@ -6058,6 +6188,7 @@
       const inp = document.getElementById('cardInlineVal');
       attachAmountFormatter(inp);
       if (!isPay && card.balance > 0) inp.value = card.balance.toLocaleString('es-CO');
+      if (isPay && isCredit && card.balance > 0) inp.value = card.balance.toLocaleString('es-CO');
       inp.focus();
 
       document.getElementById('cardInlineCancelBtn').addEventListener('click', () => {
@@ -6066,17 +6197,20 @@
       document.getElementById('cardInlineForm').addEventListener('submit', (ev) => {
         ev.preventDefault();
         const val = parseCOP(inp.value);
-        const list = loadCards();
-        const idx = list.findIndex((c) => c.id === activeCardId);
-        if (idx === -1) return;
-        if (isPay) {
-          list[idx].balance = isCredit ? Math.max(0, list[idx].balance - val) : (list[idx].balance + val);
+        if (isPay && isCredit) {
+          if (val <= 0) { showToast('Ingresa un monto mayor a $ 0.', true); return; }
+          const fromAcc = document.getElementById('cardPayFromAcc') ? document.getElementById('cardPayFromAcc').value : '';
+          runServer('payCreditCard', [activeCardId, val, fromAcc, state.selectedMonth], (data) => {
+            applyDashboardData(data);
+            showToast('Pago registrado.');
+          });
         } else {
-          list[idx].balance = Math.max(0, val);
+          const target = isPay ? (card.balance + val) : val;
+          runServer('updateAccountBalance', [activeCardId, target, state.selectedMonth], (data) => {
+            applyDashboardData(data);
+            showToast('Saldo actualizado.');
+          });
         }
-        saveCards(list);
-        openCardDetail(activeCardId);
-        showToast(isPay ? 'Pago registrado.' : 'Saldo actualizado.');
       });
     }
 
@@ -6491,7 +6625,8 @@
           category: category,
           date: document.getElementById('movDate').value,
           description: desc,
-          tithe: tithe
+          tithe: tithe,
+          account: document.getElementById('movAccount') ? document.getElementById('movAccount').value : ''
         };
         runServer('addMovement', [payload, state.selectedMonth], (data) => {
           document.getElementById('movAmount').value = '';
@@ -6537,11 +6672,15 @@
           document.getElementById('filterCategory').value = 'ALL';
         } else if (clr.dataset.clearFilter === 'type') {
           document.getElementById('filterType').value = 'ALL';
+        } else if (clr.dataset.clearFilter === 'account') {
+          const fa = document.getElementById('filterAccount');
+          if (fa) fa.value = 'ALL';
         }
         renderMovementsView();
       });
       document.getElementById('filterType').addEventListener('change', renderMovementsView);
       document.getElementById('filterCategory').addEventListener('change', renderMovementsView);
+      document.getElementById('filterAccount').addEventListener('change', renderMovementsView);
       document.getElementById('filterSearch').addEventListener('input', renderMovementsView);
 
       // Eventos de Cuentas y tarjetas
@@ -6586,20 +6725,14 @@
         if (dueDay < 1) dueDay = 1;
         if (dueDay > 31) dueDay = 31;
 
-        const list = loadCards();
-        let targetId = editId;
-        if (editId) {
-          const idx = list.findIndex((c) => c.id === editId);
-          if (idx !== -1) {
-            list[idx] = { id: editId, name, type: cardFormType, balance, limit, dueDay, color: cardFormColor };
-          }
-        } else {
-          targetId = 'CARD-' + Date.now();
-          list.push({ id: targetId, name, type: cardFormType, balance, limit, dueDay, color: cardFormColor });
-        }
-        saveCards(list);
-        openCardDetail(targetId);
-        showToast(editId ? 'Tarjeta actualizada.' : 'Tarjeta agregada.');
+        const payload = { id: editId, name, type: cardFormType, balance, limit, dueDay, color: cardFormColor };
+        runServer('saveAccount', [payload, state.selectedMonth], (data) => {
+          applyDashboardData(data);
+          const saved = (data.accounts || []).find((a) => editId ? a.id === editId : a.name.toLowerCase() === name.toLowerCase());
+          if (saved) openCardDetail(saved.id);
+          else showCardsPane('list');
+          showToast(editId ? 'Tarjeta actualizada.' : 'Tarjeta agregada.');
+        });
       });
 
       document.getElementById('deleteCardBtn').addEventListener('click', (e) => {
@@ -6607,10 +6740,12 @@
         const editId = document.getElementById('cardEditId').value;
         if (!editId) return;
         askInlineConfirm(e.currentTarget, () => {
-          const list = loadCards().filter((c) => c.id !== editId);
-          saveCards(list);
-          showCardsPane('list');
-          showToast('Tarjeta eliminada.');
+          runServer('deleteAccount', [editId, state.selectedMonth], (data) => {
+            activeCardId = '';
+            applyDashboardData(data);
+            showCardsPane('list');
+            showToast('Tarjeta eliminada.');
+          });
         });
       });
 
@@ -7016,31 +7151,13 @@
       });
 
       // Detalle de movimiento (al tocar cualquier fila de Movimientos)
-      const MOV_PM_STORAGE_KEY = 'finanzas_mov_pm_v1';
       let activeDetailMovId = '';
 
-      function getMovPaymentMethod(movId) {
-        try {
-          const map = JSON.parse(localStorage.getItem(MOV_PM_STORAGE_KEY) || '{}');
-          return map[movId] || 'Disponible';
-        } catch (e) {
-          return 'Disponible';
-        }
-      }
-
-      function setMovPaymentMethod(movId, method) {
-        try {
-          const map = JSON.parse(localStorage.getItem(MOV_PM_STORAGE_KEY) || '{}');
-          map[movId] = method || 'Disponible';
-          localStorage.setItem(MOV_PM_STORAGE_KEY, JSON.stringify(map));
-        } catch (e) {}
-      }
-
       function buildPaymentMethodOptions(selected) {
-        const base = ['Disponible', 'Efectivo'];
         const cards = loadCards().map((c) => c.name);
-        const all = Array.from(new Set([...base, ...cards, selected || 'Disponible']));
-        return all.map((pm) =>
+        const extras = selected && !cards.includes(selected) ? [selected] : [];
+        const all = [...cards, ...extras];
+        return '<option value="">Disponible</option>' + all.map((pm) =>
           `<option value="${escapeHtml(pm)}" ${pm === selected ? 'selected' : ''}>${escapeHtml(pm)}</option>`
         ).join('');
       }
@@ -7090,7 +7207,7 @@
         document.getElementById('movDetailCatKey').textContent = (isLoan || isReturn) ? 'Persona' : 'Categoría';
         document.getElementById('movDetailCategory').textContent = m.category || '—';
         document.getElementById('movDetailDate').textContent = formatDatePretty(m.date, true);
-        document.getElementById('movDetailPayment').textContent = getMovPaymentMethod(m.id);
+        document.getElementById('movDetailPayment').textContent = m.account || 'Disponible';
 
         const titheRow = document.getElementById('movDetailTitheRow');
         if (isInc) {
@@ -7138,7 +7255,7 @@
           ).join('');
         }
 
-        document.getElementById('detPaymentSelect').innerHTML = buildPaymentMethodOptions(getMovPaymentMethod(m.id));
+        document.getElementById('detPaymentSelect').innerHTML = buildPaymentMethodOptions(m.account || '');
 
         const titheWrap = document.getElementById('detTitheWrap');
         if (isInc) {
@@ -7199,13 +7316,12 @@
         const newPm = document.getElementById('detPaymentSelect').value;
         const newTithe = isInc ? parseCOP(document.getElementById('detTitheInput').value) : 0;
 
-        setMovPaymentMethod(m.id, newPm);
-
         const updates = [];
         if (newAmount !== m.amount) updates.push(['amount', newAmount]);
         if (newDesc !== String(m.description || '').trim()) updates.push(['description', newDesc]);
         if (newCat && newCat !== m.category) updates.push(['category', newCat]);
         if (newDate && newDate !== m.date) updates.push(['date', newDate]);
+        if (newPm !== String(m.account || '')) updates.push(['account', newPm]);
         if (isInc && newTithe !== (m.tithe || 0)) updates.push(['tithe', newTithe]);
 
         if (!updates.length) {
