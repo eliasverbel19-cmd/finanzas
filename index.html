@@ -1360,6 +1360,221 @@
       gap: 10px;
     }
 
+    /* Suscripciones y más (estilo limpio con deslizar a la izquierda) */
+    .subs-header {
+      display: grid;
+      grid-template-columns: 42px 1fr 42px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .subs-title {
+      text-align: center;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .subs-swipe-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .subs-swipe-hint svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      flex-shrink: 0;
+    }
+
+    .subs-summary-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 4px 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .subs-summary-strip strong {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .subs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sub-swipe-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+
+    .sub-swipe-actions {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: stretch;
+      z-index: 1;
+    }
+
+    .sub-action-btn {
+      border: none;
+      padding: 0 15px;
+      min-width: 68px;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: filter 0.14s ease;
+    }
+
+    .sub-action-btn:active {
+      filter: brightness(0.9);
+    }
+
+    .sub-action-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sub-action-pay { background: var(--income); }
+    .sub-action-edit { background: #3b82f6; }
+    .sub-action-del { background: var(--expense); }
+
+    .sub-card {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      touch-action: pan-y;
+      will-change: transform;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sub-card.dragging {
+      transition: none;
+    }
+
+    .sub-card.inactive {
+      opacity: 0.58;
+    }
+
+    .sub-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      object-fit: cover;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .sub-logo-fallback {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .sub-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sub-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sub-paid-dot {
+      color: var(--income);
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .sub-paused-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .sub-day {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .sub-amount {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
     .bottom-dock {
       display: block;
     }
@@ -3266,11 +3481,11 @@
           </span>
           <span class="tab-label">Ahorro</span>
         </button>
-        <button class="tab-btn" data-tab="fijos" aria-label="Pagos Fijos">
+        <button class="tab-btn" data-tab="fijos" aria-label="Suscripciones y más">
           <span class="tab-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2v4m8-4v4M3 10h18"/><path d="m9.5 15.5 1.8 1.8 3.5-3.8"/></svg>
           </span>
-          <span class="tab-label">Pagos Fijos</span>
+          <span class="tab-label">Suscripciones y más</span>
         </button>
       </nav>
       <div class="fab-slot">
@@ -3578,80 +3793,27 @@
       </div>
     </section>
 
-    <!-- ==================== VISTA 4: PAGOS FIJOS ==================== -->
+    <!-- ==================== VISTA 4: SUSCRIPCIONES Y MÁS ==================== -->
     <section id="view-fijos" class="view">
-      <div class="kpi-grid kpi-grid-3">
-        <div class="card">
-          <div class="kpi-label">Total Fijo Mensual</div>
-          <div id="fixedTotalKpi" class="kpi-value">$ 0</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Pagados en el mes</div>
-          <div id="fixedPaidKpi" class="kpi-value val-income">$ 0</div>
-          <div id="fixedPaidSub" class="kpi-sub">0 de 0 pagados</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Pendientes por pagar</div>
-          <div id="fixedPendingKpi" class="kpi-value val-expense">$ 0</div>
-          <div id="fixedPendingSub" class="kpi-sub"></div>
-        </div>
+      <div class="subs-header">
+        <span></span>
+        <h2 class="subs-title">Suscripciones y más</h2>
+        <button type="button" id="openNewFixedBtn" class="mov-detail-glass-btn" aria-label="Nueva suscripción">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
       </div>
 
-      <div class="grid-2-fixed">
-        <!-- Fixed Payments List -->
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Pagos Establecidos</div>
-              <div id="fixedMonthSubtitle" class="card-subtitle"></div>
-            </div>
-            <button id="payAllPendingBtn" class="btn btn-primary btn-sm">Pagar pendientes</button>
-          </div>
-          <div id="fixedPaymentsList" class="fixed-list"></div>
-        </div>
-
-        <!-- Fixed Payment Form -->
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div id="fixedFormTitle" class="card-title">Nuevo Pago Fijo</div>
-            </div>
-            <button type="button" id="cancelFixedEditBtn" class="btn btn-outline btn-sm" style="display:none;">Cancelar</button>
-          </div>
-
-          <form id="fixedForm">
-            <input type="hidden" id="fixedId" />
-
-            <div class="field">
-              <label for="fixedName">Nombre</label>
-              <input id="fixedName" type="text" class="field-input" placeholder="Nombre" required />
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="fixedAmount">Monto mensual (COP)</label>
-                <div class="amount-wrap">
-                  <span class="amount-prefix">$</span>
-                  <input id="fixedAmount" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" required autocomplete="off" />
-                </div>
-              </div>
-              <div class="field">
-                <label for="fixedDay">Día de cobro</label>
-                <input id="fixedDay" type="number" min="1" max="31" value="1" class="field-input" required />
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="fixedCategory">Categoría de gasto</label>
-              <select id="fixedCategory" class="field-input"></select>
-            </div>
-
-            <button id="fixedSubmitBtn" type="submit" class="btn btn-primary" style="width:100%;">
-              Guardar Pago Fijo
-            </button>
-          </form>
-        </div>
+      <div class="subs-swipe-hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><circle cx="12" cy="8.5" r="0.6" fill="currentColor" stroke="none"/></svg>
+        <span>Desliza a la izquierda para editar o eliminar</span>
       </div>
+
+      <div class="subs-summary-strip">
+        <span>Total mensual: <strong id="fixedTotalKpi">$ 0</strong></span>
+        <button id="payAllPendingBtn" class="btn btn-primary btn-sm" style="display:none;">Pagar pendientes</button>
+      </div>
+
+      <div id="fixedPaymentsList" class="subs-list"></div>
     </section>
 
     <!-- ==================== VISTA 5: CONFIGURACIÓN ==================== -->
@@ -4009,6 +4171,54 @@
           <button type="button" id="movDetailCancelEditBtn" class="btn btn-outline">Cancelar</button>
         </div>
         <button type="button" id="movDetailDeleteBtn" class="btn btn-ghost-danger" style="width:100%; margin-top:8px;">Eliminar movimiento</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Drawer / Hoja inferior de Suscripción (Agregar / Editar) -->
+  <div id="fixedSheetOverlay" class="mov-sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="fixedFormTitle">
+    <div class="mov-sheet">
+      <div class="sheet-handle"></div>
+      <div class="card-header" style="margin-bottom:12px;">
+        <div id="fixedFormTitle" class="card-title">Nueva suscripción</div>
+        <button type="button" id="closeFixedSheetBtn" class="btn-icon-delete" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="fixedForm">
+        <input type="hidden" id="fixedId" />
+
+        <div class="field">
+          <label for="fixedName">Nombre</label>
+          <input id="fixedName" type="text" class="field-input" placeholder="Nombre" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="fixedAmount">Monto mensual (COP)</label>
+            <div class="amount-wrap">
+              <span class="amount-prefix">$</span>
+              <input id="fixedAmount" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" required autocomplete="off" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fixedDay">Día de cobro</label>
+            <input id="fixedDay" type="number" min="1" max="31" value="1" class="field-input" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fixedCategory">Categoría</label>
+          <select id="fixedCategory" class="field-input"></select>
+        </div>
+
+        <button id="fixedSubmitBtn" type="submit" class="btn btn-primary" style="width:100%;">
+          Guardar
+        </button>
+
+        <div id="fixedEditExtraActions" style="display:none; margin-top:10px; gap:8px;">
+          <button type="button" id="fixedToggleActiveBtn" class="btn btn-outline btn-sm" style="flex:1;">Pausar</button>
+          <button type="button" id="fixedDeleteModalBtn" class="btn btn-ghost-danger btn-sm" style="flex:1;">Eliminar</button>
+        </div>
       </form>
     </div>
   </div>
@@ -5411,35 +5621,77 @@
     }
 
     /* ========================================================================
-     * RENDERIZADO: PAGOS FIJOS
+     * RENDERIZADO: SUSCRIPCIONES Y MÁS
      * ======================================================================== */
+    let openSwipeCardEl = null;
+
+    function closeAllSwipeCards(exceptEl) {
+      document.querySelectorAll('#fixedPaymentsList .sub-card').forEach((c) => {
+        if (c !== exceptEl) {
+          c.style.transform = 'translateX(0px)';
+          c.dataset.open = '0';
+        }
+      });
+      if (!exceptEl) openSwipeCardEl = null;
+    }
+
+    function openFixedSheet(item) {
+      closeAllSwipeCards(null);
+      const idEl = document.getElementById('fixedId');
+      const nameEl = document.getElementById('fixedName');
+      const amtEl = document.getElementById('fixedAmount');
+      const dayEl = document.getElementById('fixedDay');
+      const catEl = document.getElementById('fixedCategory');
+      const titleEl = document.getElementById('fixedFormTitle');
+      const subBtn = document.getElementById('fixedSubmitBtn');
+      const extraWrap = document.getElementById('fixedEditExtraActions');
+      const toggleBtn = document.getElementById('fixedToggleActiveBtn');
+
+      if (item) {
+        idEl.value = item.id;
+        nameEl.value = item.name;
+        amtEl.value = item.amount > 0 ? item.amount.toLocaleString('es-CO') : '';
+        dayEl.value = item.dueDay || 1;
+        if (catEl && item.category) catEl.value = item.category;
+        titleEl.textContent = 'Editar suscripción';
+        subBtn.textContent = 'Guardar cambios';
+        if (extraWrap) extraWrap.style.display = 'flex';
+        if (toggleBtn) toggleBtn.textContent = item.active ? 'Pausar' : 'Activar';
+      } else {
+        resetFixedForm();
+        if (extraWrap) extraWrap.style.display = 'none';
+      }
+
+      const ov = document.getElementById('fixedSheetOverlay');
+      if (ov) ov.classList.add('open');
+      setTimeout(() => { if (nameEl) nameEl.focus(); }, 100);
+    }
+
+    function closeFixedSheet() {
+      clearInlineConfirm();
+      const ov = document.getElementById('fixedSheetOverlay');
+      if (ov) ov.classList.remove('open');
+    }
+
     function renderFixedView() {
       const d = state.data;
       const list = d.fixedPayments;
       const activeList = list.filter((f) => f.active);
       const totalActive = activeList.reduce((acc, f) => acc + f.amount, 0);
-      const paidList = activeList.filter((f) => f.paidInMonth);
       const pendingList = activeList.filter((f) => !f.paidInMonth);
-      const paidSum = paidList.reduce((acc, f) => acc + f.amount, 0);
-      const pendingSum = pendingList.reduce((acc, f) => acc + f.amount, 0);
-      const monthLabel = formatMonthLong(d.fixedMonthKey);
 
       animateNumber(document.getElementById('fixedTotalKpi'), totalActive, formatCOP);
-      animateNumber(document.getElementById('fixedPaidKpi'), paidSum, formatCOP);
-      document.getElementById('fixedPaidSub').textContent = paidList.length + ' de ' + activeList.length + ' pagados';
-      animateNumber(document.getElementById('fixedPendingKpi'), pendingSum, formatCOP);
-      document.getElementById('fixedPendingSub').textContent = monthLabel;
-      document.getElementById('fixedMonthSubtitle').textContent = monthLabel;
 
       const payAllBtn = document.getElementById('payAllPendingBtn');
-      payAllBtn.disabled = pendingList.length === 0;
-      payAllBtn.textContent = pendingList.length > 0
-        ? 'Pagar pendientes'
-        : 'Todo pagado ✓';
+      if (payAllBtn) {
+        payAllBtn.style.display = pendingList.length > 0 ? 'inline-flex' : 'none';
+        payAllBtn.disabled = pendingList.length === 0;
+        payAllBtn.textContent = 'Pagar pendientes (' + pendingList.length + ')';
+      }
 
       const container = document.getElementById('fixedPaymentsList');
       if (!list.length) {
-        container.innerHTML = '<div class="empty-state">Sin pagos fijos.</div>';
+        container.innerHTML = '<div class="empty-state">Sin suscripciones registradas.</div>';
         return;
       }
 
@@ -5451,38 +5703,44 @@
       });
 
       container.innerHTML = sortedList.map((f) => {
-        const statusBadge = !f.active
-          ? '<span class="badge badge-muted">Pausado</span>'
-          : (f.paidInMonth
-            ? '<span class="badge badge-income">Pagado ✓</span>'
-            : '<span class="badge badge-warning">Pendiente</span>');
         const fixedLogo = resolveLogoSrc(f.name, '', 'Gasto');
+        const initial = String(f.name || '?').trim().charAt(0) || '?';
+        const logoHtml = fixedLogo
+          ? `<img class="sub-logo" src="${fixedLogo}" alt="" />`
+          : `<span class="sub-logo-fallback">${escapeHtml(initial)}</span>`;
+        const canPay = f.active && !f.paidInMonth;
+        const statusMini = !f.active
+          ? '<span class="sub-paused-tag">Pausada</span>'
+          : (f.paidInMonth ? '<span class="sub-paid-dot" title="Pagado">✓</span>' : '');
 
         return `
-          <div class="fixed-item ${f.active ? '' : 'inactive'}">
-            <div class="fixed-top">
-              <div class="fixed-info-wrap">
-                ${fixedLogo ? `<img class="mov-logo" src="${fixedLogo}" alt="" />` : ''}
-                <div class="fixed-info">
-                  <h4>${escapeHtml(f.name)} ${statusBadge}</h4>
-                  <div class="fixed-meta">
-                    Día ${f.dueDay} · ${escapeHtml(f.category)}
-                  </div>
-                </div>
-              </div>
-              <div class="fixed-delete-wrap">
-                <button class="btn-icon-delete" data-action="delete-fixed" data-id="${escapeHtml(f.id)}" title="ELIMINAR" aria-label="Eliminar">✕</button>
-              </div>
+          <div class="sub-swipe-wrap">
+            <div class="sub-swipe-actions">
+              ${canPay ? `
+                <button type="button" class="sub-action-btn sub-action-pay" data-action="pay-fixed" data-id="${escapeHtml(f.id)}">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Pagar</span>
+                </button>
+              ` : ''}
+              <button type="button" class="sub-action-btn sub-action-edit" data-action="edit-fixed" data-id="${escapeHtml(f.id)}">
+                <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span>Editar</span>
+              </button>
+              <button type="button" class="sub-action-btn sub-action-del" data-action="delete-fixed" data-id="${escapeHtml(f.id)}">
+                <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                <span>Eliminar</span>
+              </button>
             </div>
-            <div class="fixed-bottom">
-              <span class="fixed-amount">${formatCOP(f.amount)}</span>
-              <div class="fixed-actions">
-                ${f.active && !f.paidInMonth
-                  ? `<button class="btn btn-income btn-sm" data-action="pay-fixed" data-id="${escapeHtml(f.id)}">Pagar</button>`
-                  : ''}
-                <button class="btn btn-outline btn-sm" data-action="edit-fixed" data-id="${escapeHtml(f.id)}">Editar</button>
-                <button class="btn btn-outline btn-sm" data-action="toggle-fixed" data-id="${escapeHtml(f.id)}">${f.active ? 'Pausar' : 'Activar'}</button>
+            <div class="sub-card ${f.active ? '' : 'inactive'}" data-sub-id="${escapeHtml(f.id)}" data-open="0">
+              ${logoHtml}
+              <div class="sub-info">
+                <div class="sub-name-row">
+                  <span class="sub-name">${escapeHtml(f.name)}</span>
+                  ${statusMini}
+                </div>
+                <div class="sub-day">Día ${f.dueDay}</div>
               </div>
+              <div class="sub-amount">${formatCOP(f.amount)}</div>
             </div>
           </div>
         `;
@@ -5603,9 +5861,8 @@
       document.getElementById('fixedName').value = '';
       document.getElementById('fixedAmount').value = '';
       document.getElementById('fixedDay').value = '1';
-      document.getElementById('fixedFormTitle').textContent = 'Nuevo Pago Fijo';
-      document.getElementById('fixedSubmitBtn').textContent = 'Guardar Pago Fijo';
-      document.getElementById('cancelFixedEditBtn').style.display = 'none';
+      document.getElementById('fixedFormTitle').textContent = 'Nueva suscripción';
+      document.getElementById('fixedSubmitBtn').textContent = 'Guardar';
     }
 
     function setMoreMenuOpen(open) {
@@ -6493,12 +6750,116 @@
         };
         runServer('saveFixedPayment', [payload, state.selectedMonth], (data) => {
           resetFixedForm();
+          closeFixedSheet();
           applyDashboardData(data);
-          showToast('Pago fijo guardado.');
+          showToast('Suscripción guardada.');
         });
       });
 
-      document.getElementById('cancelFixedEditBtn').addEventListener('click', resetFixedForm);
+      document.getElementById('openNewFixedBtn').addEventListener('click', () => openFixedSheet(null));
+      document.getElementById('closeFixedSheetBtn').addEventListener('click', closeFixedSheet);
+      document.getElementById('fixedSheetOverlay').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeFixedSheet();
+      });
+      document.getElementById('fixedToggleActiveBtn').addEventListener('click', () => {
+        const id = document.getElementById('fixedId').value;
+        if (!id) return;
+        runServer('toggleFixedPayment', [id, state.selectedMonth], (data) => {
+          closeFixedSheet();
+          applyDashboardData(data);
+          showToast('Estado actualizado.');
+        });
+      });
+      document.getElementById('fixedDeleteModalBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = document.getElementById('fixedId').value;
+        if (!id) return;
+        askInlineConfirm(e.currentTarget, () => {
+          runServer('deleteFixedPayment', [id, state.selectedMonth], (data) => {
+            closeFixedSheet();
+            applyDashboardData(data);
+            showToast('Suscripción eliminada.');
+          });
+        });
+      });
+
+      // Swipe a la izquierda en tarjetas de Suscripciones y más (móvil + clic en desktop)
+      (function initSubsSwipe() {
+        const listEl = document.getElementById('fixedPaymentsList');
+        let swipeCard = null;
+        let startX = 0;
+        let startY = 0;
+        let baseOffset = 0;
+        let currentOffset = 0;
+        let maxReveal = 140;
+        let dragging = false;
+        let moved = false;
+
+        listEl.addEventListener('touchstart', (e) => {
+          const card = e.target.closest('.sub-card');
+          if (!card || e.touches.length !== 1) return;
+          closeAllSwipeCards(card);
+          swipeCard = card;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          const actionsEl = card.parentElement.querySelector('.sub-swipe-actions');
+          maxReveal = actionsEl ? Math.max(120, actionsEl.offsetWidth) : 140;
+          baseOffset = card.dataset.open === '1' ? -maxReveal : 0;
+          currentOffset = baseOffset;
+          dragging = false;
+          moved = false;
+        }, { passive: true });
+
+        listEl.addEventListener('touchmove', (e) => {
+          if (!swipeCard || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (!dragging) {
+            if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
+              swipeCard = null;
+              return;
+            }
+            if (Math.abs(dx) > 8) {
+              dragging = true;
+              swipeCard.classList.add('dragging');
+            }
+          }
+          if (dragging) {
+            moved = true;
+            currentOffset = Math.min(0, Math.max(-maxReveal, baseOffset + dx));
+            swipeCard.style.transform = 'translateX(' + currentOffset + 'px)';
+          }
+        }, { passive: true });
+
+        const finishSwipe = () => {
+          if (!swipeCard) return;
+          swipeCard.classList.remove('dragging');
+          if (dragging) {
+            const shouldOpen = currentOffset < -(maxReveal * 0.35);
+            swipeCard.style.transform = shouldOpen ? ('translateX(' + (-maxReveal) + 'px)') : 'translateX(0px)';
+            swipeCard.dataset.open = shouldOpen ? '1' : '0';
+            openSwipeCardEl = shouldOpen ? swipeCard : null;
+          }
+          swipeCard = null;
+          dragging = false;
+        };
+
+        listEl.addEventListener('touchend', finishSwipe, { passive: true });
+        listEl.addEventListener('touchcancel', finishSwipe, { passive: true });
+
+        // Clic rápido en la tarjeta abre/cierra las acciones (útil en PC y como alternativa al swipe)
+        listEl.addEventListener('click', (e) => {
+          const card = e.target.closest('.sub-card');
+          if (!card || moved) { moved = false; return; }
+          const actionsEl = card.parentElement.querySelector('.sub-swipe-actions');
+          const reveal = actionsEl ? Math.max(120, actionsEl.offsetWidth) : 140;
+          const isOpen = card.dataset.open === '1';
+          closeAllSwipeCards(isOpen ? null : card);
+          card.style.transform = isOpen ? 'translateX(0px)' : ('translateX(' + (-reveal) + 'px)');
+          card.dataset.open = isOpen ? '0' : '1';
+          openSwipeCardEl = isOpen ? null : card;
+        });
+      })();
 
       // Helpers inline sin ventanas emergentes (ni prompt ni confirm del navegador)
       let activeInlineConfirm = null;
@@ -6650,6 +7011,7 @@
           setMoreMenuOpen(false);
           closeMovementSheet();
           closeMovementDetail();
+          closeFixedSheet();
         }
       });
 
@@ -6962,22 +7324,13 @@
           askInlineConfirm(btn, () => {
             runServer('deleteFixedPayment', [id, state.selectedMonth], (data) => {
               applyDashboardData(data);
-              showToast('Pago fijo eliminado.');
+              showToast('Suscripción eliminada.');
             });
           });
         } else if (action === 'edit-fixed') {
           const item = state.data.fixedPayments.find((f) => f.id === id);
           if (!item) return;
-          document.getElementById('fixedId').value = item.id;
-          document.getElementById('fixedName').value = item.name;
-          document.getElementById('fixedAmount').value = item.amount.toLocaleString('es-CO');
-          document.getElementById('fixedDay').value = item.dueDay;
-          document.getElementById('fixedCategory').value = item.category;
-          document.getElementById('fixedFormTitle').textContent = 'Editar Pago Fijo';
-          document.getElementById('fixedSubmitBtn').textContent = 'Actualizar Pago Fijo';
-          document.getElementById('cancelFixedEditBtn').style.display = 'inline-flex';
-          document.getElementById('fixedFormTitle').scrollIntoView({ behavior: 'smooth', block: 'center' });
-          document.getElementById('fixedName').focus();
+          openFixedSheet(item);
         }
       });
 
