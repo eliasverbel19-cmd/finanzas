@@ -4013,16 +4013,23 @@
               <div id="cardCreditFields">
                 <div class="field-row">
                   <div class="field">
-                    <label for="cardLimitInput">Cupo total (COP)</label>
+                    <label for="cardLimitInput">Cupo establecido (COP)</label>
                     <div class="amount-wrap">
                       <span class="amount-prefix">$</span>
                       <input id="cardLimitInput" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" autocomplete="off" />
                     </div>
                   </div>
                   <div class="field">
-                    <label for="cardDueDayInput">Día de pago</label>
-                    <input id="cardDueDayInput" type="number" min="1" max="31" value="15" class="field-input" />
+                    <label for="cardBackupInput">Dinero de respaldo (COP)</label>
+                    <div class="amount-wrap">
+                      <span class="amount-prefix">$</span>
+                      <input id="cardBackupInput" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" autocomplete="off" />
+                    </div>
                   </div>
+                </div>
+                <div class="field">
+                  <label for="cardDueDayInput">Día de pago</label>
+                  <input id="cardDueDayInput" type="number" min="1" max="31" value="15" class="field-input" />
                 </div>
               </div>
 
@@ -6063,8 +6070,11 @@
 
       container.innerHTML = cards.map((c) => {
         const isCredit = c.type === 'credit';
-        const avail = isCredit && c.limit > 0 ? Math.max(0, c.limit - c.balance) : 0;
-        const subText = isCredit && c.limit > 0 ? (formatCOP(avail) + ' disponible') : '';
+        const totalLim = isCredit ? ((c.limit || 0) + (c.backup || 0)) : 0;
+        const avail = isCredit && totalLim > 0 ? Math.max(0, totalLim - c.balance) : 0;
+        const subText = isCredit && totalLim > 0
+          ? (formatCOP(avail) + ' disponible' + ((c.backup || 0) > 0 ? (' · Respaldo ' + formatCOP(c.backup)) : ''))
+          : '';
         return `
           <div class="credit-card-hero credit-card-mini" style="background:${escapeHtml(c.color || '#09090b')};" data-open-card="${escapeHtml(c.id)}">
             <div class="credit-card-top">
@@ -6091,15 +6101,16 @@
       }
       activeCardId = id;
       const isCredit = card.type === 'credit';
-      const avail = isCredit && card.limit > 0 ? Math.max(0, card.limit - card.balance) : 0;
+      const totalLim = isCredit ? ((card.limit || 0) + (card.backup || 0)) : 0;
+      const avail = isCredit && totalLim > 0 ? Math.max(0, totalLim - card.balance) : 0;
 
       document.getElementById('cardDetailName').textContent = card.name;
       document.getElementById('cardDetailHero').style.background = card.color || '#09090b';
       document.getElementById('cardDetailType').textContent = isCredit ? 'Tarjeta de crédito' : 'Cuenta / Débito';
       document.getElementById('cardDetailMainLabel').textContent = isCredit ? 'Deuda' : 'Saldo';
       document.getElementById('cardDetailMainAmount').textContent = formatCOP(card.balance);
-      document.getElementById('cardDetailSubAmount').textContent = (isCredit && card.limit > 0)
-        ? (formatCOP(avail) + ' disponible')
+      document.getElementById('cardDetailSubAmount').textContent = (isCredit && totalLim > 0)
+        ? (formatCOP(avail) + ' disponible' + ((card.backup || 0) > 0 ? (' · Respaldo ' + formatCOP(card.backup)) : ''))
         : '';
       document.getElementById('cardActPayLabel').textContent = isCredit ? 'Pagar' : 'Sumar';
 
@@ -6139,6 +6150,7 @@
       document.getElementById('cardNameInput').value = card ? card.name : '';
       document.getElementById('cardBalanceInput').value = card && card.balance > 0 ? card.balance.toLocaleString('es-CO') : '';
       document.getElementById('cardLimitInput').value = card && card.limit > 0 ? card.limit.toLocaleString('es-CO') : '';
+      document.getElementById('cardBackupInput').value = card && card.backup > 0 ? card.backup.toLocaleString('es-CO') : '';
       document.getElementById('cardDueDayInput').value = card && card.dueDay ? card.dueDay : 15;
       document.getElementById('deleteCardBtn').style.display = card ? 'inline-flex' : 'none';
       setCardFormType(card ? card.type : 'credit');
@@ -6686,6 +6698,7 @@
       // Eventos de Cuentas y tarjetas
       attachAmountFormatter(document.getElementById('cardBalanceInput'));
       attachAmountFormatter(document.getElementById('cardLimitInput'));
+      attachAmountFormatter(document.getElementById('cardBackupInput'));
 
       document.getElementById('openNewCardBtn').addEventListener('click', () => openCardForm(null));
       document.getElementById('cardDetailBackBtn').addEventListener('click', () => showCardsPane('list'));
@@ -6721,11 +6734,12 @@
         const editId = document.getElementById('cardEditId').value;
         const balance = parseCOP(document.getElementById('cardBalanceInput').value);
         const limit = cardFormType === 'credit' ? parseCOP(document.getElementById('cardLimitInput').value) : 0;
+        const backup = cardFormType === 'credit' ? parseCOP(document.getElementById('cardBackupInput').value) : 0;
         let dueDay = parseInt(document.getElementById('cardDueDayInput').value, 10) || 15;
         if (dueDay < 1) dueDay = 1;
         if (dueDay > 31) dueDay = 31;
 
-        const payload = { id: editId, name, type: cardFormType, balance, limit, dueDay, color: cardFormColor };
+        const payload = { id: editId, name, type: cardFormType, balance, limit, backup, dueDay, color: cardFormColor };
         runServer('saveAccount', [payload, state.selectedMonth], (data) => {
           applyDashboardData(data);
           const saved = (data.accounts || []).find((a) => editId ? a.id === editId : a.name.toLowerCase() === name.toLowerCase());
