@@ -3968,6 +3968,19 @@
             </span>
           </button>
 
+          <button type="button" id="openConfigTitheBtn" class="settings-row">
+            <span class="settings-row-left">
+              <span class="settings-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 15 15 9"/><circle cx="9.5" cy="9.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <span>Diezmo</span>
+            </span>
+            <span class="settings-row-right">
+              <span id="configTitheValueLabel"></span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </button>
+
           <button type="button" id="toggleAppearanceRow" class="settings-row">
             <span class="settings-row-left">
               <span class="settings-row-icon" aria-hidden="true">
@@ -4022,7 +4035,6 @@
             <h2 class="config-title" style="margin-top:12px;">Cuentas y tarjetas</h2>
           </div>
 
-          <div id="titheCardContainer" style="margin-bottom:14px;"></div>
           <div id="cardsListContainer" class="cards-stack"></div>
         </div>
 
@@ -4227,6 +4239,18 @@
             </table>
           </div>
         </div>
+      </div>
+
+      <!-- Sub-vista: Diezmo -->
+      <div id="configTithe" style="display:none;">
+        <div class="config-header">
+          <button type="button" class="config-back-btn" data-config-back="home" aria-label="Volver a Configuración">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <h2 class="config-title">Diezmo</h2>
+        </div>
+
+        <div id="titheScreenContainer"></div>
       </div>
     </section>
     </div>
@@ -5135,6 +5159,7 @@
       renderSavingsView();
       renderFixedView();
       renderConfigCategories();
+      renderTitheScreen();
       if (state.inConfig && state.configSub === 'accounts') {
         if (document.getElementById('cardDetailPane').style.display === 'block' && activeCardId) {
           openCardDetail(activeCardId);
@@ -6174,13 +6199,16 @@
       const accs = document.getElementById('configAccounts');
       const subs = document.getElementById('configSubs');
       const loans = document.getElementById('configLoans');
+      const tithe = document.getElementById('configTithe');
       if (home) home.style.display = state.configSub === 'home' ? 'block' : 'none';
       if (cats) cats.style.display = state.configSub === 'categories' ? 'block' : 'none';
       if (accs) accs.style.display = state.configSub === 'accounts' ? 'block' : 'none';
       if (subs) subs.style.display = state.configSub === 'subs' ? 'block' : 'none';
       if (loans) loans.style.display = state.configSub === 'loans' ? 'block' : 'none';
+      if (tithe) tithe.style.display = state.configSub === 'tithe' ? 'block' : 'none';
       if (state.configSub === 'categories') renderConfigCategories();
       if (state.configSub === 'accounts') showCardsPane('list');
+      if (state.configSub === 'tithe') renderTitheScreen();
       if (window.innerWidth <= 640) {
         const sc = document.getElementById('appScroll');
         if (sc) sc.scrollTop = 0;
@@ -6238,24 +6266,23 @@
       }
     }
 
-    function renderTitheCard() {
-      const wrap = document.getElementById('titheCardContainer');
+    function renderTitheScreen() {
+      const pending = (state.data && state.data.allTimeSummary && state.data.allTimeSummary.tithePending) || 0;
+      const cfgLbl = document.getElementById('configTitheValueLabel');
+      if (cfgLbl) cfgLbl.textContent = pending > 0 ? formatCOP(pending) : '';
+
+      const wrap = document.getElementById('titheScreenContainer');
       if (!wrap || !state.data) return;
-      const pending = (state.data.allTimeSummary && state.data.allTimeSummary.tithePending) || 0;
       wrap.innerHTML = `
-        <div class="card" style="padding:16px 18px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
-            <div>
-              <div class="kpi-label" style="margin-bottom:2px;">Diezmo</div>
-              <div class="kpi-value val-tithe" style="margin-bottom:0; font-size:1.5rem;">${escapeHtml(formatCOP(pending))}</div>
-            </div>
-            <div style="display:flex; gap:7px;">
-              <button type="button" class="btn btn-primary btn-sm" id="titheDeliverBtn">Entregar</button>
-              <button type="button" class="btn btn-outline btn-sm" id="titheAdjustBtn">Actualizar</button>
-            </div>
-          </div>
-          <div id="titheInlineSlot"></div>
+        <div class="hero-balance" style="padding: 8px 2px 22px;">
+          <div class="hero-balance-label">Saldo por pagar</div>
+          <div class="hero-balance-amount" style="color:var(--text);">${escapeHtml(formatCOP(pending))}</div>
         </div>
+        <div style="display:flex; gap:10px; margin-bottom:16px;">
+          <button type="button" class="btn btn-primary" style="flex:1;" id="titheDeliverBtn">Pagar</button>
+          <button type="button" class="btn btn-outline" style="flex:1;" id="titheAdjustBtn">Actualizar</button>
+        </div>
+        <div id="titheInlineSlot"></div>
       `;
       document.getElementById('titheDeliverBtn').addEventListener('click', () => openTitheInline('deliver'));
       document.getElementById('titheAdjustBtn').addEventListener('click', () => openTitheInline('adjust'));
@@ -6271,27 +6298,29 @@
         <div class="field" style="margin-bottom:10px;">
           <label for="titheFromAcc">Desde cuenta</label>
           <select id="titheFromAcc" class="field-input">
-            <option value="">Sin descontar cuenta</option>
+            <option value="">Disponible</option>
             ${debitAccs.map((a) => `<option value="${escapeHtml(a.name)}">${escapeHtml(a.name)}</option>`).join('')}
           </select>
         </div>
       ` : '';
 
       slot.innerHTML = `
-        <form id="titheInlineForm" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
-          <div class="field" style="margin-bottom:10px;">
-            <label>${isDeliver ? 'Monto a entregar (COP)' : 'Saldo actual de diezmo (COP)'}</label>
-            <div class="amount-wrap">
-              <span class="amount-prefix">$</span>
-              <input id="titheInlineVal" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" autocomplete="off" required />
+        <div class="card card-inline-action-box">
+          <form id="titheInlineForm">
+            <div class="field" style="margin-bottom:10px;">
+              <label>${isDeliver ? 'Monto a pagar (COP)' : 'Valor actual del diezmo (COP)'}</label>
+              <div class="amount-wrap">
+                <span class="amount-prefix">$</span>
+                <input id="titheInlineVal" type="text" inputmode="numeric" class="field-input amount-input" placeholder="0" autocomplete="off" required />
+              </div>
             </div>
-          </div>
-          ${accSelectHtml}
-          <div class="bucket-actions">
-            <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">Guardar</button>
-            <button type="button" class="btn btn-outline btn-sm" id="titheInlineCancel">Cancelar</button>
-          </div>
-        </form>
+            ${accSelectHtml}
+            <div class="bucket-actions">
+              <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">Guardar</button>
+              <button type="button" class="btn btn-outline btn-sm" id="titheInlineCancel">Cancelar</button>
+            </div>
+          </form>
+        </div>
       `;
       const inp = document.getElementById('titheInlineVal');
       attachAmountFormatter(inp);
@@ -6307,7 +6336,7 @@
           const fromAcc = document.getElementById('titheFromAcc') ? document.getElementById('titheFromAcc').value : '';
           runServer('deliverTithe', [val, fromAcc, state.selectedMonth], (data) => {
             applyDashboardData(data);
-            showToast('Diezmo entregado.');
+            showToast('Diezmo pagado.');
           });
         } else {
           runServer('updateTithePending', [val, state.selectedMonth], (data) => {
@@ -6319,7 +6348,6 @@
     }
 
     function renderCardsList() {
-      renderTitheCard();
       const container = document.getElementById('cardsListContainer');
       if (!container) return;
       const cards = loadCards();
@@ -6732,6 +6760,10 @@
 
       document.getElementById('openConfigLoansBtn').addEventListener('click', () => {
         showConfigSub('loans');
+      });
+
+      document.getElementById('openConfigTitheBtn').addEventListener('click', () => {
+        showConfigSub('tithe');
       });
 
       document.getElementById('toggleAppearanceRow').addEventListener('click', () => {
